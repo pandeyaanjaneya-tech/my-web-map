@@ -3,155 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive GeoJSON Web Map</title>
-  
+  <title>Hingoli PACS Web Map</title>
+
   <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
   <style>
-    html, body, #map {
-      height: 100%;
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    .popup-table {
-      border-collapse: collapse;
-      font-family: sans-serif;
-      font-size: 12px;
+    html, body, #map {
+      width: 100%;
+      height: 100vh;
+      font-family: Arial, sans-serif;
     }
-    .popup-table td {
-      padding: 4px 6px;
-      border-bottom: 1px solid #eee;
-    }
-    .popup-table td:first-child {
-      font-weight: bold;
+    /* Legend styling */
+    .legend {
+      background: white;
+      padding: 10px 14px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      line-height: 1.6;
+      font-size: 13px;
       color: #333;
+    }
+    .legend h4 {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .legend i {
+      width: 16px;
+      height: 16px;
+      float: left;
+      margin-right: 8px;
+      margin-top: 2px;
+      border: 1px solid #333;
+      opacity: 0.8;
     }
   </style>
 </head>
 <body>
 
-<div id="map"></div>
+  <div id="map"></div>
 
-<!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
 
-<script>
-  // 1. Initialize map
-  const map = L.map('map').setView([20.5937, 78.9629], 5);
+  <script>
+    // 1. Initialize the map centered on Hingoli district
+    const map = L.map('map').setView([19.7173, 77.1494], 10);
 
-  // 2. Add Esri World Street Map (Free, no API key required, works locally & on GitHub Pages)
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19,
-    attribution: 'Tiles &copy; Esri'
-  }).addTo(map);
-
-  // 3. Load and render GeoJSON from the same repository
-  fetch('./data.geojson')
-    .then(response => {
-      if (!response.ok) throw new Error('Failed to load GeoJSON');
-      return response.json();
-    })
-    .then(geojsonData => {
-      const geojsonLayer = L.geoJSON(geojsonData, {
-        // Style polygons and lines
-        style: function (feature) {
-          return {
-            color: '#1d4ed8',
-            weight: 2,
-            fillColor: '#3b82f6',
-            fillOpacity: 0.35
-          };
-        },
-        // Style points as clean circle markers
-        pointToLayer: function (feature, latlng) {
-          return L.circleMarker(latlng, {
-            radius: 6,
-            fillColor: '#ef4444',
-            color: '#ffffff',
-            weight: 1.5,
-            fillOpacity: 0.9
-          });
-        },
-        // Build an attribute table pop-up for every feature
-        onEachFeature: function (feature, layer) {
-          if (feature.properties) {
-            let rows = '';
-            for (const [key, value] of Object.entries(feature.properties)) {
-              rows += `<tr><td>${key}</td><td>${value ?? ''}</td></tr>`;
-            }
-            layer.bindPopup(`<table class="popup-table">${rows}</table>`, { maxHeight: 250 });
-          }
-        }
-      }).addTo(map);
-
-      // Automatically zoom the map to fit the loaded layer
-      if (geojsonLayer.getBounds().isValid()) {
-        map.fitBounds(geojsonLayer.getBounds(), { padding: [20, 20] });
-      }
-    })
-    .catch(err => console.error('GeoJSON Error:', err));
-  // Fetch and add the PACS-Hingoli GeoJSON layer
-fetch('pacs-hingoli.geojson')
-  .then(response => response.json())
-  .then(data => {
-    const pacsLayer = L.geoJSON(data, {
-      // 1. Conditional styling based on "Reg. No."
-      style: function (feature) {
-        const regNo = feature.properties["Reg. No."];
-        const hasRegNo = regNo !== null && String(regNo).trim() !== "";
-
-        return {
-          fillColor: hasRegNo ? "#FFD700" : "#ADD8E6", // Yellow if present, Light Blue if null/blank
-          color: "#333333",       // Village boundary border color
-          weight: 1,              // Border thickness
-          opacity: 1,
-          fillOpacity: 0.7
-        };
-      },
-
-      // 2. Hover tooltip and highlight behavior
-      onEachFeature: function (feature, layer) {
-        const props = feature.properties;
-        const regNo = (props["Reg. No."] !== null && String(props["Reg. No."]).trim() !== "") 
-                      ? props["Reg. No."] 
-                      : "N/A";
-        const regDate = (props["Reg. Date"] !== null && String(props["Reg. Date"]).trim() !== "") 
-                        ? props["Reg. Date"] 
-                        : "N/A";
-
-        // Format: "PACS- reg. no. & Registration date : reg. Date"
-        const hoverText = `PACS- ${regNo} & Registration date : ${regDate}`;
-
-        // Bind tooltip to show on mouseover
-        layer.bindTooltip(hoverText, {
-          sticky: true, // Follows the mouse cursor smoothly across the polygon
-          direction: "top"
-        });
-
-        // Optional: Highlight village boundary on hover
-        layer.on({
-          mouseover: function (e) {
-            const target = e.target;
-            target.setStyle({
-              weight: 2.5,
-              color: "#000000",
-              fillOpacity: 0.85
-            });
-            target.bringToFront();
-          },
-          mouseout: function (e) {
-            pacsLayer.resetStyle(e.target);
-          }
-        });
-      }
+    // 2. Add OpenStreetMap base layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
-    // Zoom map automatically to fit the Hingoli PACS layer bounds
-    map.fitBounds(pacsLayer.getBounds());
-  })
-  .catch(error => console.error("Error loading GeoJSON:", error));
-</script>
+    // 3. Helper function to safely check if a property has a valid value
+    function hasValue(val) {
+      return val !== null && val !== undefined && String(val).trim() !== "" && String(val).trim().toLowerCase() !== "null";
+    }
 
+    // 4. Load GeoJSON file (Make sure filename matches your GitHub repo file)
+    const geojsonFile = 'pacs-hingoli.geojson';
+
+    fetch(geojsonFile)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status} — Could not find "${geojsonFile}"`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        const pacsLayer = L.geoJSON(data, {
+          // Conditional Fill Color based on "Reg. No."
+          style: function (feature) {
+            const props = feature.properties || {};
+            const regNo = props["Reg. No."];
+            const isRegistered = hasValue(regNo);
+
+            return {
+              fillColor: isRegistered ? "#FFD700" : "#ADD8E6", // Yellow if Reg. No. exists, Light Blue if blank/null
+              color: "#333333",
+              weight: 1,
+              opacity: 1,
+              fillOpacity: 0.75
+            };
+          },
+
+          // Hover tooltip and boundary highlight
+          onEachFeature: function (feature, layer) {
+            const props = feature.properties || {};
+            const regNo = hasValue(props["Reg. No."]) ? props["Reg. No."] : "N/A";
+            const regDate = hasValue(props["Reg. Date"]) ? props["Reg. Date"] : "N/A";
+
+            const hoverText = `PACS- ${regNo} & Registration date : ${regDate}`;
+
+            layer.bindTooltip(hoverText, {
+              sticky: true,
+              direction: "top"
+            });
+
+            layer.on({
+              mouseover: function (e) {
+                const target = e.target;
+                target.setStyle({
+                  weight: 2.5,
+                  color: "#000000",
+                  fillOpacity: 0.9
+                });
+                target.bringToFront();
+              },
+              mouseout: function (e) {
+                pacsLayer.resetStyle(e.target);
+              }
+            });
+          }
+        }).addTo(map);
+
+        // Automatically zoom to the GeoJSON layer
+        if (pacsLayer.getBounds().isValid()) {
+          map.fitBounds(pacsLayer.getBounds());
+        }
+      })
+      .catch(error => {
+        console.error("GeoJSON Load Error:", error);
+        alert("Map Error: " + error.message + "\n\nCheck that your GeoJSON file name and capitalization match exactly.");
+      });
+
+    // 5. Add a Legend to the bottom right
+    const legend = L.control({ position: 'bottomright' });
+    legend.onAdd = function () {
+      const div = L.DomUtil.create('div', 'legend');
+      div.innerHTML = `
+        <h4>Hingoli PACS Status</h4>
+        <div><i style="background: #FFD700"></i> Registered PACS (Has Reg. No.)</div>
+        <div><i style="background: #ADD8E6"></i> Unregistered / No Reg. No.</div>
+      `;
+      return div;
+    };
+    legend.addTo(map);
+  </script>
 </body>
 </html>
