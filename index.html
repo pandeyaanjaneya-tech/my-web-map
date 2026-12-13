@@ -19,12 +19,276 @@
       margin: 0;
       padding: 0;
     }
-    html, body, #map {
+    html, body {
       width: 100%;
       height: 100vh;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow: hidden;
     }
-    /* Legend styling */
+
+    /* Layout Container */
+    #app-container {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* Left Sidebar Panel */
+    #sidebar {
+      width: 340px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #d1d5db;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      transition: margin-left 0.3s ease;
+    }
+
+    #sidebar.collapsed {
+      margin-left: -340px;
+    }
+
+    /* Sidebar Toggle Button */
+    #toggle-sidebar {
+      position: absolute;
+      top: 14px;
+      left: 350px;
+      z-index: 1001;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      transition: left 0.3s ease, background 0.2s;
+    }
+
+    #toggle-sidebar:hover {
+      background: #f3f4f6;
+    }
+
+    #sidebar.collapsed + #toggle-sidebar {
+      left: 52px; /* Clears Leaflet's top-left zoom buttons */
+    }
+
+    /* Sidebar Header */
+    .sidebar-header {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 16px 18px;
+    }
+
+    .sidebar-header h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-header p {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+
+    /* Sidebar Scrollable Content */
+    .sidebar-content {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Summary Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .stat-card .stat-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .stat-card .stat-label {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .stat-card.reg {
+      border-bottom: 3px solid #FFD700;
+    }
+
+    .stat-card.unreg {
+      border-bottom: 3px solid #ADD8E6;
+    }
+
+    /* Filter Buttons */
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .filter-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    /* Search Input */
+    #search-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    #search-input:focus {
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.15);
+    }
+
+    /* Search Results List */
+    #results-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    .result-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-item:hover {
+      background: #eff6ff;
+    }
+
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-yes {
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #eab308;
+    }
+
+    .badge-no {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* Selected Feature Details Card */
+    #feature-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    #feature-details table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #feature-details td {
+      padding: 4px 2px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    #feature-details tr:last-child td {
+      border-bottom: none;
+    }
+
+    #feature-details td.key {
+      font-weight: 600;
+      color: #475569;
+      width: 42%;
+    }
+
+    #feature-details td.val {
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .placeholder-text {
+      color: #64748b;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    /* Map Area */
+    #map {
+      flex: 1;
+      height: 100vh;
+    }
+
+    /* Legend Styling */
     .legend {
       background: white;
       padding: 10px 14px;
@@ -47,11 +311,85 @@
       border: 1px solid #333;
       opacity: 0.8;
     }
+
+    /* Mobile responsiveness */
+    @media (max-width: 640px) {
+      #sidebar {
+        width: 280px;
+      }
+      #sidebar.collapsed {
+        margin-left: -280px;
+      }
+      #toggle-sidebar {
+        left: 290px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div id="map"></div>
+  <div id="app-container">
+    <!-- Left Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h2>Hingoli District PACS Map</h2>
+        <p>Village-wise Primary Agricultural Credit Societies</p>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Summary Statistics -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-card reg">
+            <div class="stat-num" id="stat-reg">0</div>
+            <div class="stat-label">Registered</div>
+          </div>
+          <div class="stat-card unreg">
+            <div class="stat-num" id="stat-unreg">0</div>
+            <div class="stat-label">No Reg. No.</div>
+          </div>
+        </div>
+
+        <!-- Status Filter -->
+        <div>
+          <div class="section-title">Filter by PACS Status</div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="registered">Registered</button>
+            <button class="filter-btn" data-filter="unregistered">Unregistered</button>
+          </div>
+        </div>
+
+        <!-- Search Box -->
+        <div>
+          <div class="section-title">Search Village / Reg. No.</div>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Type village name or Reg. No..."
+          />
+          <div id="results-list"></div>
+        </div>
+
+        <!-- Selected Village Inspector -->
+        <div>
+          <div class="section-title">Selected Village Details</div>
+          <div id="feature-details">
+            <p class="placeholder-text">Click any village polygon on the map or select from the list above to inspect full attributes.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Toggle Button -->
+    <button id="toggle-sidebar" title="Toggle Sidebar">☰ Panel</button>
+
+    <!-- Map Canvas -->
+    <div id="map"></div>
+  </div>
 
   <!-- Leaflet JS -->
   <script
@@ -61,21 +399,170 @@
   ></script>
 
   <script>
-    // 1. Initialize the map centered on Hingoli district
+    // 1. Initialize Map
     const map = L.map('map').setView([19.7173, 77.1494], 10);
 
-    // 2. Add OpenStreetMap base layer
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
-    // 3. Helper function to safely check if a property has a valid value
+    // 2. Sidebar Toggle Logic
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggle-sidebar');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      // Resize Leaflet map smoothly after sidebar animation
+      setTimeout(() => map.invalidateSize(), 310);
+    });
+
+    // 3. Helper to check valid values
     function hasValue(val) {
       return val !== null && val !== undefined && String(val).trim() !== "" && String(val).trim().toLowerCase() !== "null";
     }
 
-    // 4. Load GeoJSON file (Make sure filename matches your GitHub repo file)
+    // Helper to extract a readable display name from feature properties
+    function getVillageLabel(props) {
+      const nameKeys = ["Village", "VILLAGE", "village", "Name", "NAME", "Village_Na", "VIL_NAME"];
+      for (const key of nameKeys) {
+        if (hasValue(props[key])) return String(props[key]);
+      }
+      // Fallback: first non-null text property that isn't Reg. No. or Reg. Date
+      for (const [k, v] of Object.entries(props)) {
+        if (k !== "Reg. No." && k !== "Reg. Date" && hasValue(v) && isNaN(Number(v))) {
+          return String(v);
+        }
+      }
+      return "Unnamed Village";
+    }
+
+    // Global state for filtering and searching
+    let rawGeoJsonData = null;
+    let pacsLayer = null;
+    let currentFilter = 'all';
+    let featureIndex = []; // Stores { label, regNo, isRegistered, layer, props }
+
+    // 4. Display Selected Village Details in Sidebar
+    function showFeatureDetails(props) {
+      const detailsBox = document.getElementById('feature-details');
+      let rows = '';
+      for (const [key, value] of Object.entries(props)) {
+        const displayVal = hasValue(value) ? value : 'N/A';
+        rows += `<tr><td class="key">${key}</td><td class="val">${displayVal}</td></tr>`;
+      }
+      detailsBox.innerHTML = `<table>${rows}</table>`;
+    }
+
+    // 5. Render Layer based on active filter
+    function renderLayer() {
+      if (!rawGeoJsonData) return;
+
+      if (pacsLayer) {
+        map.removeLayer(pacsLayer);
+      }
+      featureIndex = [];
+
+      pacsLayer = L.geoJSON(rawGeoJsonData, {
+        filter: function (feature) {
+          const props = feature.properties || {};
+          const isReg = hasValue(props["Reg. No."]);
+          if (currentFilter === 'registered') return isReg;
+          if (currentFilter === 'unregistered') return !isReg;
+          return true;
+        },
+        style: function (feature) {
+          const props = feature.properties || {};
+          const isRegistered = hasValue(props["Reg. No."]);
+
+          return {
+            fillColor: isRegistered ? "#FFD700" : "#ADD8E6",
+            color: "#333333",
+            weight: 1,
+            opacity: 1,
+            fillOpacity: 0.75
+          };
+        },
+        onEachFeature: function (feature, layer) {
+          const props = feature.properties || {};
+          const isRegistered = hasValue(props["Reg. No."]);
+          const regNo = isRegistered ? props["Reg. No."] : "N/A";
+          const regDate = hasValue(props["Reg. Date"]) ? props["Reg. Date"] : "N/A";
+          const label = getVillageLabel(props);
+
+          const hoverText = `PACS- ${regNo} & Registration date : ${regDate}`;
+          layer.bindTooltip(hoverText, {
+            sticky: true,
+            direction: "top"
+          });
+
+          layer.on({
+            mouseover: function (e) {
+              const target = e.target;
+              target.setStyle({
+                weight: 2.5,
+                color: "#000000",
+                fillOpacity: 0.9
+              });
+              target.bringToFront();
+            },
+            mouseout: function (e) {
+              pacsLayer.resetStyle(e.target);
+            },
+            click: function (e) {
+              showFeatureDetails(props);
+              map.fitBounds(e.target.getBounds(), { maxZoom: 13 });
+            }
+          });
+
+          featureIndex.push({
+            label,
+            regNo,
+            isRegistered,
+            layer,
+            props,
+            searchBlob: Object.values(props).join(" ").toLowerCase()
+          });
+        }
+      }).addTo(map);
+
+      updateSearchList();
+    }
+
+    // 6. Populate & Filter Sidebar Search List
+    function updateSearchList() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const listContainer = document.getElementById('results-list');
+      listContainer.innerHTML = '';
+
+      const matches = featureIndex
+        .filter(item => !query || item.searchBlob.includes(query))
+        .slice(0, 60); // Show top 60 matches for fast scrolling
+
+      if (matches.length === 0) {
+        listContainer.innerHTML = '<div class="result-item" style="color:#64748b;">No matching villages found</div>';
+        return;
+      }
+
+      matches.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        div.innerHTML = `
+          <span><strong>${item.label}</strong></span>
+          <span class="badge ${item.isRegistered ? 'badge-yes' : 'badge-no'}">
+            ${item.isRegistered ? item.regNo : 'No PACS'}
+          </span>
+        `;
+        div.addEventListener('click', () => {
+          map.fitBounds(item.layer.getBounds(), { maxZoom: 13 });
+          item.layer.openTooltip();
+          showFeatureDetails(item.props);
+        });
+        listContainer.appendChild(div);
+      });
+    }
+
+    // 7. Load GeoJSON Data
     const geojsonFile = 'pacs.geojson';
 
     fetch(geojsonFile)
@@ -86,63 +573,41 @@
         return response.json();
       })
       .then(data => {
-        const pacsLayer = L.geoJSON(data, {
-          // Conditional Fill Color based on "Reg. No."
-          style: function (feature) {
-            const props = feature.properties || {};
-            const regNo = props["Reg. No."];
-            const isRegistered = hasValue(regNo);
+        rawGeoJsonData = data;
 
-            return {
-              fillColor: isRegistered ? "#FFD700" : "#ADD8E6", // Yellow if Reg. No. exists, Light Blue if blank/null
-              color: "#333333",
-              weight: 1,
-              opacity: 1,
-              fillOpacity: 0.75
-            };
-          },
+        // Calculate summary counts
+        const features = data.features || [];
+        const regCount = features.filter(f => hasValue((f.properties || {})["Reg. No."])).length;
+        const unregCount = features.length - regCount;
 
-          // Hover tooltip and boundary highlight
-          onEachFeature: function (feature, layer) {
-            const props = feature.properties || {};
-            const regNo = hasValue(props["Reg. No."]) ? props["Reg. No."] : "N/A";
-            const regDate = hasValue(props["Reg. Date"]) ? props["Reg. Date"] : "N/A";
+        document.getElementById('stat-total').textContent = features.length;
+        document.getElementById('stat-reg').textContent = regCount;
+        document.getElementById('stat-unreg').textContent = unregCount;
 
-            const hoverText = `PACS- ${regNo} & Registration date : ${regDate}`;
+        renderLayer();
 
-            layer.bindTooltip(hoverText, {
-              sticky: true,
-              direction: "top"
-            });
-
-            layer.on({
-              mouseover: function (e) {
-                const target = e.target;
-                target.setStyle({
-                  weight: 2.5,
-                  color: "#000000",
-                  fillOpacity: 0.9
-                });
-                target.bringToFront();
-              },
-              mouseout: function (e) {
-                pacsLayer.resetStyle(e.target);
-              }
-            });
-          }
-        }).addTo(map);
-
-        // Automatically zoom to the GeoJSON layer
-        if (pacsLayer.getBounds().isValid()) {
+        if (pacsLayer && pacsLayer.getBounds().isValid()) {
           map.fitBounds(pacsLayer.getBounds());
         }
       })
       .catch(error => {
         console.error("GeoJSON Load Error:", error);
-        alert("Map Error: " + error.message + "\n\nCheck that your GeoJSON file name and capitalization match exactly.");
+        alert("Map Error: " + error.message);
       });
 
-    // 5. Add a Legend to the bottom right
+    // 8. Wire up Filter Buttons & Search Input
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderLayer();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', updateSearchList);
+
+    // 9. Bottom-Right Map Legend
     const legend = L.control({ position: 'bottomright' });
     legend.onAdd = function () {
       const div = L.DomUtil.create('div', 'legend');
