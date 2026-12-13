@@ -91,6 +91,66 @@
       }
     })
     .catch(err => console.error('GeoJSON Error:', err));
+  // Fetch and add the PACS-Hingoli GeoJSON layer
+fetch('pacs-hingoli.geojson')
+  .then(response => response.json())
+  .then(data => {
+    const pacsLayer = L.geoJSON(data, {
+      // 1. Conditional styling based on "Reg. No."
+      style: function (feature) {
+        const regNo = feature.properties["Reg. No."];
+        const hasRegNo = regNo !== null && String(regNo).trim() !== "";
+
+        return {
+          fillColor: hasRegNo ? "#FFD700" : "#ADD8E6", // Yellow if present, Light Blue if null/blank
+          color: "#333333",       // Village boundary border color
+          weight: 1,              // Border thickness
+          opacity: 1,
+          fillOpacity: 0.7
+        };
+      },
+
+      // 2. Hover tooltip and highlight behavior
+      onEachFeature: function (feature, layer) {
+        const props = feature.properties;
+        const regNo = (props["Reg. No."] !== null && String(props["Reg. No."]).trim() !== "") 
+                      ? props["Reg. No."] 
+                      : "N/A";
+        const regDate = (props["Reg. Date"] !== null && String(props["Reg. Date"]).trim() !== "") 
+                        ? props["Reg. Date"] 
+                        : "N/A";
+
+        // Format: "PACS- reg. no. & Registration date : reg. Date"
+        const hoverText = `PACS- ${regNo} & Registration date : ${regDate}`;
+
+        // Bind tooltip to show on mouseover
+        layer.bindTooltip(hoverText, {
+          sticky: true, // Follows the mouse cursor smoothly across the polygon
+          direction: "top"
+        });
+
+        // Optional: Highlight village boundary on hover
+        layer.on({
+          mouseover: function (e) {
+            const target = e.target;
+            target.setStyle({
+              weight: 2.5,
+              color: "#000000",
+              fillOpacity: 0.85
+            });
+            target.bringToFront();
+          },
+          mouseout: function (e) {
+            pacsLayer.resetStyle(e.target);
+          }
+        });
+      }
+    }).addTo(map);
+
+    // Zoom map automatically to fit the Hingoli PACS layer bounds
+    map.fitBounds(pacsLayer.getBounds());
+  })
+  .catch(error => console.error("Error loading GeoJSON:", error));
 </script>
 
 </body>
