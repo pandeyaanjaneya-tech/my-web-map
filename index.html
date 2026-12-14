@@ -466,7 +466,8 @@
     let pacsLayer = null;
     let currentFilter = 'all';
     let featureIndex = [];
-    let selectedLayer = null; // Currently selected polygon layer (highlighted in Black)
+    let selectedLayer = null;      // Currently selected polygon layer (highlighted in Black)
+    let activeTooltipLayer = null; // Tracks whichever layer currently has an open tooltip
 
     // Style helper
     function getDefaultStyle(feature) {
@@ -489,9 +490,17 @@
       fillOpacity: 0.85
     };
 
+    // Safely close whichever tooltip is currently open
+    function closeActiveTooltip() {
+      if (activeTooltipLayer) {
+        activeTooltipLayer.closeTooltip();
+        activeTooltipLayer = null;
+      }
+    }
+
     // 4. Close any open tooltip and reset previously selected village
     function clearCurrentSelection() {
-      map.closeTooltip();
+      closeActiveTooltip();
       if (selectedLayer) {
         selectedLayer.closeTooltip();
         if (pacsLayer) {
@@ -511,9 +520,10 @@
       selectedLayer.setStyle(selectedStyle);
       selectedLayer.bringToFront();
 
-      // Open tooltip at polygon centroid
+      // Open tooltip at polygon centroid and track it
       const center = layer.getBounds().getCenter();
       selectedLayer.openTooltip(center);
+      activeTooltipLayer = selectedLayer;
 
       // Update sidebar inspector
       showFeatureDetails(props);
@@ -587,7 +597,7 @@
           const regDate = hasValue(props["Reg. Date"]) ? props["Reg. Date"] : "N/A";
           const villageName = getVillageLabel(props);
 
-          // Tooltip text (not sticky so only one active tooltip stays open cleanly)
+          // Tooltip text
           const hoverText = `<strong>${villageName}</strong><br>PACS- ${regNo} & Registration date : ${regDate}`;
           layer.bindTooltip(hoverText, {
             sticky: false,
@@ -599,7 +609,6 @@
           if (hasValue(props["NAME"])) {
             let labelLatLng;
             try {
-              // pointOnFeature guarantees the label sits inside irregular polygons
               const pt = turf.pointOnFeature(feature);
               labelLatLng = [pt.geometry.coordinates[1], pt.geometry.coordinates[0]];
             } catch (e) {
@@ -622,9 +631,8 @@
           layer.on({
             mouseover: function (e) {
               const target = e.target;
-              // Close any other open tooltip when hovering a new village
-              if (selectedLayer && selectedLayer !== target) {
-                selectedLayer.closeTooltip();
+              if (activeTooltipLayer && activeTooltipLayer !== target) {
+                activeTooltipLayer.closeTooltip();
               }
               if (target !== selectedLayer) {
                 target.setStyle({
@@ -636,16 +644,19 @@
                 if (selectedLayer) selectedLayer.bringToFront();
               }
               target.openTooltip(target.getBounds().getCenter());
+              activeTooltipLayer = target;
             },
             mouseout: function (e) {
               const target = e.target;
               if (target !== selectedLayer) {
                 pacsLayer.resetStyle(target);
                 target.closeTooltip();
+                if (activeTooltipLayer === target) {
+                  activeTooltipLayer = null;
+                }
               }
             },
             click: function (e) {
-              // Stop event from bubbling to map click handler
               L.DomEvent.stopPropagation(e);
               selectVillage(e.target, props, false);
             }
@@ -699,7 +710,7 @@
     }
 
     // 8. Load GeoJSON Data
-    const geojsonFile = 'pacs.geojson';
+    const geojsonFile = 'pacs-hingoli.geojson';
 
     fetch(geojsonFile)
       .then(response => {
