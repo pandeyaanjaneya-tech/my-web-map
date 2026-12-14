@@ -74,7 +74,7 @@
     }
 
     #sidebar.collapsed + #toggle-sidebar {
-      left: 52px; /* Clears Leaflet's top-left zoom buttons */
+      left: 52px;
     }
 
     /* Sidebar Header */
@@ -221,6 +221,11 @@
       background: #eff6ff;
     }
 
+    .result-item.selected-item {
+      background: #111827;
+      color: #ffffff;
+    }
+
     .badge {
       font-size: 10px;
       padding: 2px 6px;
@@ -288,6 +293,25 @@
       height: 100vh;
     }
 
+    /* Village Centroid Labels */
+    .village-centroid-label {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      font-size: 10px;
+      font-weight: 600;
+      color: #111827;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow:
+        -1px -1px 0 #ffffff,
+         1px -1px 0 #ffffff,
+        -1px  1px 0 #ffffff,
+         1px  1px 0 #ffffff,
+         0px  0px 3px #ffffff;
+    }
+
     /* Legend Styling */
     .legend {
       background: white;
@@ -309,7 +333,7 @@
       margin-right: 8px;
       margin-top: 2px;
       border: 1px solid #333;
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     /* Mobile responsiveness */
@@ -398,6 +422,9 @@
     crossorigin=""
   ></script>
 
+  <!-- Turf.js for accurate visual centroid placement inside polygons -->
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+
   <script>
     // 1. Initialize Map
     const map = L.map('map').setView([19.7173, 77.1494], 10);
@@ -407,13 +434,15 @@
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
+    // Layer group to hold village centroid labels
+    const villageLabelsGroup = L.layerGroup().addTo(map);
+
     // 2. Sidebar Toggle Logic
     const sidebar = document.getElementById('sidebar');
     const toggleBtn = document.getElementById('toggle-sidebar');
 
     toggleBtn.addEventListener('click', () => {
       sidebar.classList.toggle('collapsed');
-      // Resize Leaflet map smoothly after sidebar animation
       setTimeout(() => map.invalidateSize(), 310);
     });
 
@@ -422,28 +451,90 @@
       return val !== null && val !== undefined && String(val).trim() !== "" && String(val).trim().toLowerCase() !== "null";
     }
 
-    // Helper to extract a readable display name from feature properties
+    // Extract village name from "NAME" column (with safe fallbacks)
     function getVillageLabel(props) {
-      const nameKeys = ["Village", "VILLAGE", "village", "Name", "NAME", "Village_Na", "VIL_NAME"];
-      for (const key of nameKeys) {
-        if (hasValue(props[key])) return String(props[key]);
-      }
-      // Fallback: first non-null text property that isn't Reg. No. or Reg. Date
-      for (const [k, v] of Object.entries(props)) {
-        if (k !== "Reg. No." && k !== "Reg. Date" && hasValue(v) && isNaN(Number(v))) {
-          return String(v);
-        }
+      if (hasValue(props["NAME"])) return String(props["NAME"]).trim();
+      const fallbackKeys = ["Name", "name", "Village", "VILLAGE", "VIL_NAME"];
+      for (const key of fallbackKeys) {
+        if (hasValue(props[key])) return String(props[key]).trim();
       }
       return "Unnamed Village";
     }
 
-    // Global state for filtering and searching
+    // Global state
     let rawGeoJsonData = null;
     let pacsLayer = null;
     let currentFilter = 'all';
-    let featureIndex = []; // Stores { label, regNo, isRegistered, layer, props }
+    let featureIndex = [];
+    let selectedLayer = null; // Currently selected polygon layer (highlighted in Black)
 
-    // 4. Display Selected Village Details in Sidebar
+    // Style helper
+    function getDefaultStyle(feature) {
+      const props = feature.properties || {};
+      const isRegistered = hasValue(props["Reg. No."]);
+      return {
+        fillColor: isRegistered ? "#FFD700" : "#ADD8E6",
+        color: "#333333",
+        weight: 1,
+        opacity: 1,
+        fillOpacity: 0.75
+      };
+    }
+
+    const selectedStyle = {
+      fillColor: "#000000",
+      color: "#000000",
+      weight: 2.5,
+      opacity: 1,
+      fillOpacity: 0.85
+    };
+
+    // 4. Close any open tooltip and reset previously selected village
+    function clearCurrentSelection() {
+      map.closeTooltip();
+      if (selectedLayer) {
+        selectedLayer.closeTooltip();
+        if (pacsLayer) {
+          pacsLayer.resetStyle(selectedLayer);
+        }
+        selectedLayer = null;
+      }
+    }
+
+    // Select a specific village polygon
+    function selectVillage(layer, props, shouldZoom = true) {
+      // Close earlier tooltip and clear previous Black highlight
+      clearCurrentSelection();
+
+      // Highlight new village in Black
+      selectedLayer = layer;
+      selectedLayer.setStyle(selectedStyle);
+      selectedLayer.bringToFront();
+
+      // Open tooltip at polygon centroid
+      const center = layer.getBounds().getCenter();
+      selectedLayer.openTooltip(center);
+
+      // Update sidebar inspector
+      showFeatureDetails(props);
+
+      // Highlight active item in sidebar list
+      document.querySelectorAll('.result-item').forEach(el => {
+        el.classList.toggle('selected-item', el.dataset.uid === String(layer._leaflet_id));
+      });
+
+      if (shouldZoom) {
+        map.fitBounds(layer.getBounds(), { maxZoom: 13 });
+      }
+    }
+
+    // Clear selection if user clicks empty space on the map
+    map.on('click', () => {
+      clearCurrentSelection();
+      document.querySelectorAll('.result-item').forEach(el => el.classList.remove('selected-item'));
+    });
+
+    // 5. Display Selected Village Details in Sidebar
     function showFeatureDetails(props) {
       const detailsBox = document.getElementById('feature-details');
       let rows = '';
@@ -454,9 +545,26 @@
       detailsBox.innerHTML = `<table>${rows}</table>`;
     }
 
-    // 5. Render Layer based on active filter
+    // Toggle centroid label visibility based on zoom level to prevent overlap
+    function updateLabelVisibility() {
+      if (map.getZoom() >= 11) {
+        if (!map.hasLayer(villageLabelsGroup)) {
+          map.addLayer(villageLabelsGroup);
+        }
+      } else {
+        if (map.hasLayer(villageLabelsGroup)) {
+          map.removeLayer(villageLabelsGroup);
+        }
+      }
+    }
+    map.on('zoomend', updateLabelVisibility);
+
+    // 6. Render Layer & Centroid Labels based on active filter
     function renderLayer() {
       if (!rawGeoJsonData) return;
+
+      clearCurrentSelection();
+      villageLabelsGroup.clearLayers();
 
       if (pacsLayer) {
         map.removeLayer(pacsLayer);
@@ -471,52 +579,80 @@
           if (currentFilter === 'unregistered') return !isReg;
           return true;
         },
-        style: function (feature) {
-          const props = feature.properties || {};
-          const isRegistered = hasValue(props["Reg. No."]);
-
-          return {
-            fillColor: isRegistered ? "#FFD700" : "#ADD8E6",
-            color: "#333333",
-            weight: 1,
-            opacity: 1,
-            fillOpacity: 0.75
-          };
-        },
+        style: getDefaultStyle,
         onEachFeature: function (feature, layer) {
           const props = feature.properties || {};
           const isRegistered = hasValue(props["Reg. No."]);
           const regNo = isRegistered ? props["Reg. No."] : "N/A";
           const regDate = hasValue(props["Reg. Date"]) ? props["Reg. Date"] : "N/A";
-          const label = getVillageLabel(props);
+          const villageName = getVillageLabel(props);
 
-          const hoverText = `PACS- ${regNo} & Registration date : ${regDate}`;
+          // Tooltip text (not sticky so only one active tooltip stays open cleanly)
+          const hoverText = `<strong>${villageName}</strong><br>PACS- ${regNo} & Registration date : ${regDate}`;
           layer.bindTooltip(hoverText, {
-            sticky: true,
-            direction: "top"
+            sticky: false,
+            direction: "top",
+            offset: [0, -6]
           });
 
+          // Add Centroid Label from "NAME" column
+          if (hasValue(props["NAME"])) {
+            let labelLatLng;
+            try {
+              // pointOnFeature guarantees the label sits inside irregular polygons
+              const pt = turf.pointOnFeature(feature);
+              labelLatLng = [pt.geometry.coordinates[1], pt.geometry.coordinates[0]];
+            } catch (e) {
+              labelLatLng = layer.getBounds().getCenter();
+            }
+
+            const labelMarker = L.marker(labelLatLng, {
+              interactive: false,
+              icon: L.divIcon({
+                className: 'village-centroid-label',
+                html: `<span>${String(props["NAME"]).trim()}</span>`,
+                iconSize: [120, 16],
+                iconAnchor: [60, 8]
+              })
+            });
+            villageLabelsGroup.addLayer(labelMarker);
+          }
+
+          // Mouse & Click Events
           layer.on({
             mouseover: function (e) {
               const target = e.target;
-              target.setStyle({
-                weight: 2.5,
-                color: "#000000",
-                fillOpacity: 0.9
-              });
-              target.bringToFront();
+              // Close any other open tooltip when hovering a new village
+              if (selectedLayer && selectedLayer !== target) {
+                selectedLayer.closeTooltip();
+              }
+              if (target !== selectedLayer) {
+                target.setStyle({
+                  weight: 2.5,
+                  color: "#000000",
+                  fillOpacity: 0.9
+                });
+                target.bringToFront();
+                if (selectedLayer) selectedLayer.bringToFront();
+              }
+              target.openTooltip(target.getBounds().getCenter());
             },
             mouseout: function (e) {
-              pacsLayer.resetStyle(e.target);
+              const target = e.target;
+              if (target !== selectedLayer) {
+                pacsLayer.resetStyle(target);
+                target.closeTooltip();
+              }
             },
             click: function (e) {
-              showFeatureDetails(props);
-              map.fitBounds(e.target.getBounds(), { maxZoom: 13 });
+              // Stop event from bubbling to map click handler
+              L.DomEvent.stopPropagation(e);
+              selectVillage(e.target, props, false);
             }
           });
 
           featureIndex.push({
-            label,
+            label: villageName,
             regNo,
             isRegistered,
             layer,
@@ -526,10 +662,11 @@
         }
       }).addTo(map);
 
+      updateLabelVisibility();
       updateSearchList();
     }
 
-    // 6. Populate & Filter Sidebar Search List
+    // 7. Populate & Filter Sidebar Search List
     function updateSearchList() {
       const query = document.getElementById('search-input').value.trim().toLowerCase();
       const listContainer = document.getElementById('results-list');
@@ -537,7 +674,7 @@
 
       const matches = featureIndex
         .filter(item => !query || item.searchBlob.includes(query))
-        .slice(0, 60); // Show top 60 matches for fast scrolling
+        .slice(0, 60);
 
       if (matches.length === 0) {
         listContainer.innerHTML = '<div class="result-item" style="color:#64748b;">No matching villages found</div>';
@@ -547,6 +684,7 @@
       matches.forEach(item => {
         const div = document.createElement('div');
         div.className = 'result-item';
+        div.dataset.uid = String(item.layer._leaflet_id);
         div.innerHTML = `
           <span><strong>${item.label}</strong></span>
           <span class="badge ${item.isRegistered ? 'badge-yes' : 'badge-no'}">
@@ -554,15 +692,13 @@
           </span>
         `;
         div.addEventListener('click', () => {
-          map.fitBounds(item.layer.getBounds(), { maxZoom: 13 });
-          item.layer.openTooltip();
-          showFeatureDetails(item.props);
+          selectVillage(item.layer, item.props, true);
         });
         listContainer.appendChild(div);
       });
     }
 
-    // 7. Load GeoJSON Data
+    // 8. Load GeoJSON Data
     const geojsonFile = 'pacs.geojson';
 
     fetch(geojsonFile)
@@ -575,7 +711,6 @@
       .then(data => {
         rawGeoJsonData = data;
 
-        // Calculate summary counts
         const features = data.features || [];
         const regCount = features.filter(f => hasValue((f.properties || {})["Reg. No."])).length;
         const unregCount = features.length - regCount;
@@ -595,7 +730,7 @@
         alert("Map Error: " + error.message);
       });
 
-    // 8. Wire up Filter Buttons & Search Input
+    // 9. Wire up Filter Buttons & Search Input
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -607,7 +742,7 @@
 
     document.getElementById('search-input').addEventListener('input', updateSearchList);
 
-    // 9. Bottom-Right Map Legend
+    // 10. Bottom-Right Map Legend
     const legend = L.control({ position: 'bottomright' });
     legend.onAdd = function () {
       const div = L.DomUtil.create('div', 'legend');
@@ -615,6 +750,7 @@
         <h4>Hingoli PACS Status</h4>
         <div><i style="background: #FFD700"></i> Registered PACS (Has Reg. No.)</div>
         <div><i style="background: #ADD8E6"></i> Unregistered / No Reg. No.</div>
+        <div><i style="background: #000000"></i> Selected Village</div>
       `;
       return div;
     };
