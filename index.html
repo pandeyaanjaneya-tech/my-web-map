@@ -451,6 +451,19 @@
       return val !== null && val !== undefined && String(val).trim() !== "" && String(val).trim().toLowerCase() !== "null";
     }
 
+    // Safely get layer center without throwing error on null/empty geometry
+    function getSafeCenter(layer) {
+      try {
+        if (layer && typeof layer.getBounds === 'function') {
+          const bounds = layer.getBounds();
+          if (bounds && bounds.isValid()) {
+            return bounds.getCenter();
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
     // Extract village name from "NAME" column (with safe fallbacks)
     function getVillageLabel(props) {
       if (hasValue(props["NAME"])) return String(props["NAME"]).trim();
@@ -503,7 +516,7 @@
       closeActiveTooltip();
       if (selectedLayer) {
         selectedLayer.closeTooltip();
-        if (pacsLayer) {
+        if (pacsLayer && typeof selectedLayer.setStyle === 'function') {
           pacsLayer.resetStyle(selectedLayer);
         }
         selectedLayer = null;
@@ -515,23 +528,27 @@
       // Close earlier tooltip and clear previous Black highlight
       clearCurrentSelection();
 
-      // Highlight new village in Black
-      selectedLayer = layer;
-      selectedLayer.setStyle(selectedStyle);
-      selectedLayer.bringToFront();
-
-      // Open tooltip at polygon centroid and track it
-      const center = layer.getBounds().getCenter();
-      selectedLayer.openTooltip(center);
-      activeTooltipLayer = selectedLayer;
-
-      // Update sidebar inspector
+      // Update sidebar inspector immediately (even if geometry is null)
       showFeatureDetails(props);
 
       // Highlight active item in sidebar list
       document.querySelectorAll('.result-item').forEach(el => {
         el.classList.toggle('selected-item', el.dataset.uid === String(layer._leaflet_id));
       });
+
+      const center = getSafeCenter(layer);
+      if (!center) return; // Skip map zoom/style if feature has no polygon geometry
+
+      // Highlight new village in Black
+      selectedLayer = layer;
+      if (typeof selectedLayer.setStyle === 'function') {
+        selectedLayer.setStyle(selectedStyle);
+        selectedLayer.bringToFront();
+      }
+
+      // Open tooltip at polygon centroid and track it
+      selectedLayer.openTooltip(center);
+      activeTooltipLayer = selectedLayer;
 
       if (shouldZoom) {
         map.fitBounds(layer.getBounds(), { maxZoom: 13 });
@@ -583,6 +600,8 @@
 
       pacsLayer = L.geoJSON(rawGeoJsonData, {
         filter: function (feature) {
+          // Skip null/empty geometries so Leaflet never crashes on bounds
+          if (!feature || !feature.geometry) return false;
           const props = feature.properties || {};
           const isReg = hasValue(props["Reg. No."]);
           if (currentFilter === 'registered') return isReg;
@@ -605,14 +624,17 @@
             offset: [0, -6]
           });
 
-          // Add Centroid Label from "NAME" column
-          if (hasValue(props["NAME"])) {
-            let labelLatLng;
+          // Add Centroid Label from "NAME" column (only if geometry is valid)
+          const safeCenter = getSafeCenter(layer);
+          if (hasValue(props["NAME"]) && safeCenter) {
+            let labelLatLng = safeCenter;
             try {
               const pt = turf.pointOnFeature(feature);
-              labelLatLng = [pt.geometry.coordinates[1], pt.geometry.coordinates[0]];
+              if (pt && pt.geometry && Array.isArray(pt.geometry.coordinates)) {
+                labelLatLng = [pt.geometry.coordinates[1], pt.geometry.coordinates[0]];
+              }
             } catch (e) {
-              labelLatLng = layer.getBounds().getCenter();
+              labelLatLng = safeCenter;
             }
 
             const labelMarker = L.marker(labelLatLng, {
@@ -643,8 +665,11 @@
                 target.bringToFront();
                 if (selectedLayer) selectedLayer.bringToFront();
               }
-              target.openTooltip(target.getBounds().getCenter());
-              activeTooltipLayer = target;
+              const center = getSafeCenter(target);
+              if (center) {
+                target.openTooltip(center);
+                activeTooltipLayer = target;
+              }
             },
             mouseout: function (e) {
               const target = e.target;
@@ -722,7 +747,7 @@
       .then(data => {
         rawGeoJsonData = data;
 
-        const features = data.features || [];
+        const features = (data.features || []).filter(f => f && f.geometry);
         const regCount = features.filter(f => hasValue((f.properties || {})["Reg. No."])).length;
         const unregCount = features.length - regCount;
 
