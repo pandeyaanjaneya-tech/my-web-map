@@ -1,0 +1,4 @@
+# Hingoli Financial GIS V2
+Run `python -m http.server 8000` inside this folder and open http://localhost:8000. Upload folder contents to GitHub Pages main/root. Internet is required for Leaflet, Turf and street tiles. Both GeoJSON datasets are bundled. Village data includes Banks (short names), bank_count and bank_branches. Future credit and private lender fields can be added to pacs.geojson. Bank matching uses unique normalized village names and four explicit spelling aliases. Unmatched and ambiguous branches remain excluded from totals; review bank_match_audit.csv before assigning them. Zero bank_count means no matched branch, not proof of absence. PACS color reflects recorded registration. Taluka labels appear at zoom <=10, village centroid labels at zoom >=12. Hover only; no click popup.
+
+Source has 721 features, including six empty geometries; 715 are mapped. Of 112 bank rows, 104 matched (98 exact normalized names and 6 spelling aliases); 8 remain unresolved.
