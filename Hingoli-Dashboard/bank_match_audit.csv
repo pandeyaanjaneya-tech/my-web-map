@@ -1,0 +1,114 @@
+﻿Record No.,BANK,Br Name,BR CODE,IFSC CODE,Normalized Br Name,Bank Sort Name,Match status,Village,Taluka
+1,Bank of Baroda,Hingoli,HINGOL,BARB0HINGOL,HINGOLI,BOB,Exact,Hingoli,Hingoli
+2,Bank of India,Hingoli,754,BKID0000754,HINGOLI,BOI,Exact,Hingoli,Hingoli
+3,Bank of India,Ganganagar Karwadi,771,BKID0000771,KARWADI,BOI,Exact,Karwadi,Hingoli
+4,Bank of India,Sengaon,774,BKID0000774,SENGAON,BOI,Exact,Sengaon,Sengaon
+5,Bank of India,Vasmat,772,BKID0000772,BASMAT,BOI,Exact,Basmat,Basmath
+6,Bank of Maharashtra,Hingoli,36,MAHB0000036,HINGOLI,BOM,Exact,Hingoli,Hingoli
+7,Bank of Maharashtra,Aundha Nagnath,249,MAHB0000249,AUNDHA NAGNATH,BOM,Exact,Aundha Nagnath,Aundha
+8,Bank of Maharashtra,Kalamnuri,1752,MAHB0001752,KALAMNURI,BOM,Exact,Kalamnuri,Kalmnuri
+9,Bank of Maharashtra,Akhada Balapur,250,MAHB0000250,AKHADA BALAPUR,BOM,Exact,Akhada Balapur,Kalmnuri
+10,Bank of Maharashtra,Basmath,2483,MAHB0002483,BASMAT,BOM,Exact,Basmat,Basmath
+11,Canara Bank,Hingoli,15198,CNRB0015198,HINGOLI,CB,Exact,Hingoli,Hingoli
+12,Canara Bank,Vasmat,6675,CNRB0006675,BASMAT,CB,Exact,Basmat,Basmath
+13,Central Bank of India,Hingoli,3675,CBIN0283675,HINGOLI,CBI,Exact,Hingoli,Hingoli
+14,Indian Bank,Hingoli,7157,IDIB000H576,HINGOLI,IB,Exact,Hingoli,Hingoli
+15,Punjab National Bank,Hingoli,790400,PUNB0790400,HINGOLI,PNB,Exact,Hingoli,Hingoli
+16,State Bank of India,Hingoli Main,20018,SBIN0020018,HINGOLI,SBI,Exact,Hingoli,Hingoli
+17,State Bank of India,ADB Hingoli,6966,SBIN0006966,HINGOLI,SBI,Exact,Hingoli,Hingoli
+18,State Bank of India,Basamba,20652,SBIN0020652,BASAMBA,SBI,Exact,Basamba,Hingoli
+19,State Bank of India,Nanded Road Hingoli,18279,SBIN0018279,HINGOLI,SBI,Exact,Hingoli,Hingoli
+20,State Bank of India,Aundha Nagnath,21125,SBIN0021125,AUNDHA NAGNATH,SBI,Exact,Aundha Nagnath,Aundha
+21,State Bank of India,Asola Tarf Aundha,18967,SBIN0018967,ASOLA TARF AUNDHA,SBI,Spelling alias,Asola Traf Aundha,Aundha
+22,State Bank of India,Jawala Bazar,5429,SBIN0005429,JAWALA BAZAR,SBI,Spelling alias,Jawala bajar,Aundha
+23,State Bank of India,Tehsil Area Vasmat,20017,SBIN0020017,BASMAT,SBI,Exact,Basmat,Basmath
+24,State Bank of India,Vasmatnagar,3802,SBIN0003802,BASMAT,SBI,Exact,Basmat,Basmath
+25,State Bank of India,Kinhola,18280,SBIN0018280,KINHOLA,SBI,Exact,Kinhola,Basmath
+26,State Bank of India,Kurunda,21723,SBIN0021723,KURUNDA,SBI,Exact,Kurunda,Basmath
+27,State Bank of India,Khandegaon,17519,SBIN0017519,KHANDEGAON,SBI,Exact,Khandegaon,Basmath
+28,State Bank of India,Kalamnuri,20024,SBIN0020024,KALAMNURI,SBI,Exact,Kalamnuri,Kalmnuri
+29,State Bank of India,Akhada Balapur,17055,SBIN0017055,AKHADA BALAPUR,SBI,Exact,Akhada Balapur,Kalmnuri
+30,State Bank of India,Dongarkada,5928,SBIN0005928,DONGARKADA,SBI,Exact,Dongarkada,Kalmnuri
+31,State Bank of India,Jawala Panchal,16164,SBIN0016164,JAWALA PANCHAL,SBI,Exact,Jawala panchal,Kalmnuri
+32,State Bank of India,Khandala,15560,SBIN0015560,KHANDALA,SBI,Exact,Khandala,Hingoli
+33,State Bank of India,Goregaon,20423,SBIN0020423,GOREGAON,SBI,Exact,Goregaon,Sengaon
+34,State Bank of India,Sengaon,20691,SBIN0020691,SENGAON,SBI,Exact,Sengaon,Sengaon
+35,State Bank of India,RACC Hingoli,62902,SBIN0062902,HINGOLI,SBI,Exact,Hingoli,Hingoli
+36,UCO Bank,Hingoli,3092,UCBA0003092,HINGOLI,UCO,Exact,Hingoli,Hingoli
+37,UCO Bank,Vasmat,3473,UCBA0003473,BASMAT,UCO,Exact,Basmat,Basmath
+38,Union Bank of India,Hingoli,554413,UBIN0554413,HINGOLI,UBI,Exact,Hingoli,Hingoli
+39,Union Bank of India,Vasmat,568091,UBIN0568091,BASMAT,UBI,Exact,Basmat,Basmath
+40,Axis Bank,Hingoli,1608,UTIB0001608,HINGOLI,AXIS,Exact,Hingoli,Hingoli
+41,Axis Bank,Vasmat,2631,UTIB0002631,BASMAT,AXIS,Exact,Basmat,Basmath
+42,HDFC Bank,Hingoli,1991,HDFC0001991,HINGOLI,HDFC,Exact,Hingoli,Hingoli
+43,HDFC Bank,Vasmat,9573,HDFC0009573,BASMAT,HDFC,Exact,Basmat,Basmath
+44,HDFC Bank,Kalamnuri,6799,HDFC0006799,KALAMNURI,HDFC,Exact,Kalamnuri,Kalmnuri
+45,ICICI Bank,Hingoli,952,ICIC0000952,HINGOLI,ICICI,Exact,Hingoli,Hingoli
+46,ICICI Bank,Wagarwadi,4170,ICIC0004170,WAGARWADI,ICICI,Matched via verified correction,Wangarwadi,Aundha
+47,ICICI Bank,Wai,4169,ICIC0004169,WAI,ICICI,Exact,Wai,Kalmnuri
+48,IDBI Bank,Hingoli,504,IBKL0000504,HINGOLI,IDBI,Exact,Hingoli,Hingoli
+49,Maharashtra Gramin Bank,AJEGAON,4201,MAHG0004201,AJEGAON,MGB,Exact,Ajegaon,Sengaon
+50,Maharashtra Gramin Bank,AMBACHONDI,4202,MAHG0004202,AMBACHONDI,MGB,Matched via verified correction,Amba,Basmath
+51,Maharashtra Gramin Bank,DIGRAS (KARHALE),4210,MAHG0004210,DIGRAS (KARHALE),MGB,Matched via verified correction,Digras K.,Hingoli
+52,Maharashtra Gramin Bank,GIRGAON (BASMAT),4214,MAHG0004214,GIRGAON,MGB,Exact,Girgaon,Basmath
+53,Maharashtra Gramin Bank,HATTA,4215,MAHG0004215,HATTA,MGB,Matched via verified correction,Hatta,Basmath
+54,Maharashtra Gramin Bank,VASMAT,4217,MAHG0004217,BASMAT,MGB,Exact,Basmat,Basmath
+55,Maharashtra Gramin Bank,KANERGAON,4220,MAHG0004220,KANHERGAON,MGB,Exact,Kanhergaon,Basmath
+56,Maharashtra Gramin Bank,KURUNDA,4222,MAHG0004222,KURUNDA,MGB,Exact,Kurunda,Basmath
+57,Maharashtra Gramin Bank,JAWALA BAZAR,4225,MAHG0004225,JAWALA BAZAR,MGB,Spelling alias,Jawala bajar,Aundha
+58,Maharashtra Gramin Bank,HINGOLI MAIN,4226,MAHG0004226,HINGOLI,MGB,Exact,Hingoli,Hingoli
+59,Maharashtra Gramin Bank,KALAMNURI,4227,MAHG0004227,KALAMNURI,MGB,Exact,Kalamnuri,Kalmnuri
+60,Maharashtra Gramin Bank,NARSI (NAMDEV),4228,MAHG0004228,NARSI,MGB,Exact,Narsi,Hingoli
+61,Maharashtra Gramin Bank,AKHADA BALAPUR,4231,MAHG0004231,AKHADA BALAPUR,MGB,Exact,Akhada Balapur,Kalmnuri
+62,Maharashtra Gramin Bank,PUSEGAON,4232,MAHG0004232,PUSEGAON,MGB,Exact,Pusegaon,Sengaon
+63,Maharashtra Gramin Bank,SHIRAD SHAHAPUR,4241,MAHG0004241,SHIRAD SHAHAPUR,MGB,Exact,Shirad shahapur,Aundha
+64,Maharashtra Gramin Bank,SENGAON,4242,MAHG0004242,SENGAON,MGB,Exact,Sengaon,Sengaon
+65,Maharashtra Gramin Bank,SIRSAM,4244,MAHG0004244,SIRSAM,MGB,Matched via verified correction,Sirsam Bk.,Hingoli
+66,Maharashtra Gramin Bank,WARANGA,4248,MAHG0004248,WARANGA,MGB,Matched via verified correction,Waranga phata,Kalmnuri
+67,Maharashtra Gramin Bank,AUNDHA-NAGNATH,4249,MAHG0004249,AUNDHA NAGNATH,MGB,Exact,Aundha Nagnath,Aundha
+68,Maharashtra Gramin Bank,YEHLEGAON (TUKARAM),4255,MAHG0004255,Yehelegaon Tukaram,MGB,Exact,Yehelegaon Tukaram,Kalmnuri
+69,Maharashtra Gramin Bank,HINGOLI AKOLA ROAD,4262,MAHG0004262,HINGOLI,MGB,Exact,Hingoli,Hingoli
+70,Maharashtra Gramin Bank,PANKANHERGAON,4264,MAHG0004264,Pankanhergaon,MGB,Exact,Pankanhergaon,Sengaon
+71,Maharashtra Gramin Bank,DONGARKADA,4265,MAHG0004265,DONGARKADA,MGB,Exact,Dongarkada,Kalmnuri
+72,Parbhani District Central Cooperative Bank Ltd,HINGOLI,0003,YESB0PDBHO1,HINGOLI,PDCCB,Exact,Hingoli,Hingoli
+73,Parbhani District Central Cooperative Bank Ltd,BASMAT,0006,YESB0PDBHO1,BASMAT,PDCCB,Exact,Basmat,Basmath
+74,Parbhani District Central Cooperative Bank Ltd,KALAMNURI,0008,YESB0PDBHO1,KALAMNURI,PDCCB,Exact,Kalamnuri,Kalmnuri
+75,Parbhani District Central Cooperative Bank Ltd,A BALAPUR,0013,YESB0PDBHO1,AKHADA BALAPUR,PDCCB,Exact,Akhada Balapur,Kalmnuri
+76,Parbhani District Central Cooperative Bank Ltd,AUNDHA N,0016,YESB0PDBHO1,AUNDHA NAGNATH,PDCCB,Exact,Aundha Nagnath,Aundha
+77,Parbhani District Central Cooperative Bank Ltd,KURUNDA,0017,YESB0PDBHO1,KURUNDA,PDCCB,Exact,Kurunda,Basmath
+78,Parbhani District Central Cooperative Bank Ltd,HATTA,0021,YESB0PDBHO1,HATTA,PDCCB,Matched via verified correction,Hatta,Sengaon
+79,Parbhani District Central Cooperative Bank Ltd,NANDAPUR,0023,YESB0PDBHO1,NANDAPUR,PDCCB,Exact,Nandapur,Kalmnuri
+80,Parbhani District Central Cooperative Bank Ltd,GOREGAON,0024,YESB0PDBHO1,GOREGAON,PDCCB,Exact,Goregaon,Sengaon
+81,Parbhani District Central Cooperative Bank Ltd,DONGARKADA,0026,YESB0PDBHO1,DONGARKADA,PDCCB,Exact,Dongarkada,Kalmnuri
+82,Parbhani District Central Cooperative Bank Ltd,SHIRAD S,0027,YESB0PDBHO1,SHIRAD SHAHAPUR,PDCCB,Exact,Shirad shahapur,Aundha
+83,Parbhani District Central Cooperative Bank Ltd,SENGAON,0032,YESB0PDBHO1,SENGAON,PDCCB,Exact,Sengaon,Sengaon
+84,Parbhani District Central Cooperative Bank Ltd,JAWALA B,0037,YESB0PDBHO1,JAWALA BAZAR,PDCCB,Spelling alias,Jawala bajar,Aundha
+85,Parbhani District Central Cooperative Bank Ltd,SIRSAM BK,0039,YESB0PDBHO1,SIRSAM BK,PDCCB,Exact,Sirsam Bk.,Hingoli
+86,Parbhani District Central Cooperative Bank Ltd,YEHLEGAON S,0042,YESB0PDBHO1,Yehalegaon (Solanke),PDCCB,Exact,Yehalegaon (Solanke),Aundha
+87,Parbhani District Central Cooperative Bank Ltd,PANKANHERGAON,0045,YESB0PDBHO1,Pankanhergaon,PDCCB,Exact,Pankanhergaon,Sengaon
+88,Parbhani District Central Cooperative Bank Ltd,NARSHI N,0046,YESB0PDBHO1,NARSI,PDCCB,Exact,Narsi,Hingoli
+89,Parbhani District Central Cooperative Bank Ltd,PALSHI,0047,YESB0PDBHO1,PALSHI,PDCCB,Exact,Palshi,Sengaon
+90,Parbhani District Central Cooperative Bank Ltd,POTRA,0052,YESB0PDBHO1,POTRA,PDCCB,Exact,Potra,Kalmnuri
+91,Parbhani District Central Cooperative Bank Ltd,GIRGAON,0055,YESB0PDBHO1,GIRGAON,PDCCB,Exact,Girgaon,Basmath
+92,Parbhani District Central Cooperative Bank Ltd,VARUD CH,0060,YESB0PDBHO1,Warud chakrapan,PDCCB,Exact,Warud chakrapan,Sengaon
+93,Parbhani District Central Cooperative Bank Ltd,PHALEGAON,0063,YESB0PDBHO1,PHALEGAON,PDCCB,Exact,Phalegaon,Hingoli
+94,Parbhani District Central Cooperative Bank Ltd,SAKHARA,0064,YESB0PDBHO1,SAKHARA,PDCCB,Exact,Sakhara,Sengaon
+95,Parbhani District Central Cooperative Bank Ltd,WARANGA FATA,0067,YESB0PDBHO1,WARANGA FATA,PDCCB,Spelling alias,Waranga phata,Kalmnuri
+96,Parbhani District Central Cooperative Bank Ltd,KENDRA BK,0069,YESB0PDBHO1,KENDRA BK,PDCCB,Exact,Kendra Bk,Sengaon
+97,Parbhani District Central Cooperative Bank Ltd,KHANAPUR CH,0070,YESB0PDBHO1,Khanapur Chi.,PDCCB,Exact,Khanapur Chi.,Hingoli
+98,Parbhani District Central Cooperative Bank Ltd,PANGRA S,0072,YESB0PDBHO1,Pangra shinde,PDCCB,Exact,Pangra shinde,Basmath
+99,Parbhani District Central Cooperative Bank Ltd,KARANJALA,0080,YESB0PDBHO1,KARANJALA,PDCCB,Matched via verified correction,Karanjala,Basmath
+100,Parbhani District Central Cooperative Bank Ltd,PUSEGAON,0085,YESB0PDBHO1,PUSEGAON,PDCCB,Exact,Pusegaon,Sengaon
+101,Parbhani District Central Cooperative Bank Ltd,CHONDHI FATA,0090,YESB0PDBHO1,AMBA,PDCCB,Exact,Amba,Basmath
+102,Parbhani District Central Cooperative Bank Ltd,PURNA SSK,0098,YESB0PDBHO1,UTI PURNA,PDCCB,Exact,Uti Purna,Sengaon
+103,Parbhani District Central Cooperative Bank Ltd,CITY AUNDHA,0100,YESB0PDBHO1,AUNDHA NAGNATH,PDCCB,Exact,Aundha Nagnath,Aundha
+104,Parbhani District Central Cooperative Bank Ltd,ARAL,0105,YESB0PDBHO1,ARAL,PDCCB,Exact,Aral,Basmath
+105,Parbhani District Central Cooperative Bank Ltd,KONDHUR,0106,YESB0PDBHO1,KONDHUR,PDCCB,Exact,Kondhur,Kalmnuri
+106,Parbhani District Central Cooperative Bank Ltd,KAPADSHINGI,0109,YESB0PDBHO1,KAPADSHINGI,PDCCB,Spelling alias,Kapadsingi,Sengaon
+107,Parbhani District Central Cooperative Bank Ltd,GOUL BAZAR,0126,YESB0PDBHO1,Gaul Ba.,PDCCB,Exact,Gaul Ba.,Kalmnuri
+108,Parbhani District Central Cooperative Bank Ltd,LAKH,0128,YESB0PDBHO1,LAKH,PDCCB,Exact,Lakh,Aundha
+109,Parbhani District Central Cooperative Bank Ltd,AAJEGAON,0130,YESB0PDBHO1,AJEGAON,PDCCB,Exact,Ajegaon,Sengaon
+110,Parbhani District Central Cooperative Bank Ltd,CITY BASMAT,0134,YESB0PDBHO1,BASMAT,PDCCB,Exact,Basmat,Basmath
+111,Parbhani District Central Cooperative Bank Ltd,Z P HINGOLI,0145,YESB0PDBHO1,HINGOLI,PDCCB,Exact,Hingoli,Hingoli
+112,Parbhani District Central Cooperative Bank Ltd,CITY KALAMNURI,0148,YESB0PDBHO1,KALAMNURI,PDCCB,Exact,Kalamnuri,Kalmnuri
+113,DCB Bank,Hingoli,,,HINGOLI,DCB,User-confirmed addition,Hingoli,Hingoli

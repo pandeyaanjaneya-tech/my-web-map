@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KCC Performance · Hingoli Rural Credit Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style-v14.css"><link rel="stylesheet" href="kcc-v13.css"></head>
+<body class="kcc-page">
+<header class="hero"><div class="hero-inner"><div class="hero-copy"><p class="eyebrow">HINGOLI DISTRICT</p><h1>Rural Credit &amp; Financial Infrastructure Dashboard</h1><p class="hero-subtitle">Village-wise Financial Inclusion &amp; Agricultural Credit Mapping · Maharashtra</p></div></div></header>
+<nav class="portal-nav" aria-label="Dashboard sections"><a href="./index.html">Financial Infrastructure</a><a href="./kcc.html" aria-current="page">KCC Performance</a><span class="release-version">V14.0</span></nav>
+<section class="kpis kcc-kpis" aria-label="District KCC reporting selection">
+<article><label>KCC Target (₹ lakh)</label><strong id="k-target">—</strong><small id="k-target-note" class="kpi-note">Consolidated bank targets</small></article>
+<article><label>KCC Achievement (₹ lakh)</label><strong id="k-achievement">—</strong><small id="k-achievement-note" class="kpi-note">Reported achievement amount</small></article>
+<article><label>Target Achievement</label><strong id="k-percent">—</strong><div class="progress kcc-progress"><div id="k-progress"></div></div><small id="k-percent-note" class="kpi-note"></small></article>
+<article><label>Reported KCC Accounts</label><strong id="k-accounts">—</strong><small id="k-account-note" class="kpi-note"></small></article>
+<article><label>Mapped KCC Records</label><strong id="k-mapped">—</strong><small id="k-mapped-note" class="kpi-note"></small></article>
+</section>
+<p class="kcc-scope-note" id="portfolio-scope">District-wide totals; taluka and village filters affect the map and table only.</p>
+<main class="kcc-main"><aside><div class="aside-head"><h2>Spatial Filters</h2><p>Filter bank locations and reporting records.</p></div>
+<label for="k-taluka">Taluka</label><select id="k-taluka"><option value="">All talukas</option></select>
+<label for="k-village">Village</label><select id="k-village"><option value="">All villages</option></select>
+<label for="k-bank">Bank</label><select id="k-bank"><option value="">All banks</option></select>
+<label for="k-category">Bank performance category</label><select id="k-category"><option value="">All categories</option><option value="0">0–25% · Very low</option><option value="1">&gt;25–50% · Low</option><option value="2">&gt;50–75% · Moderate</option><option value="3">&gt;75–90% · Good</option><option value="4">&gt;90% · Very good</option></select>
+<button id="k-reset">Reset Filters</button>
+<div class="filter-block"><h3>Map Layers</h3>
+<label class="check"><input type="checkbox" id="k-branch" checked> KCC branch markers</label>
+<label class="check"><input type="checkbox" id="k-outline" checked> Taluka boundaries</label>
+<label class="check"><input type="checkbox" id="k-villages" checked> Village boundaries</label>
+<label class="check"><input type="checkbox" id="k-base" checked> Street basemap</label>
+<label class="check"><input type="checkbox" id="k-hover"> Village information on hover</label>
+<label class="check"><input type="checkbox" id="k-distress"> Farmer Suicide Incidents – 2026</label>
+<p id="k-distress-note" class="note" hidden></p>
+</div><p class="note">Marker colours represent consolidated bank performance, not individual branch target attainment. Coordinates are village centroids; nearby and coincident markers separate on zoom.</p>
+<button class="secondary" id="k-export">Export Filtered Records</button></aside>
+<section class="workspace">
+<div class="maphead"><div><h2>KCC Performance Monitoring</h2><p id="k-scope">Hingoli district</p></div><span class="maphint">Hover over a marker for details</span></div>
+<p id="k-error" role="status" hidden></p><div class="map-frame"><div id="map"></div>
+<details class="map-legend" id="k-legend" open><summary>Bank performance</summary><div class="legend-grid">
+<div class="legend-item"><span class="k-dot" style="background:#B2182B"></span><span>0–25% · Very low (<b id="k-legend-count-0">0</b>)</span></div>
+<div class="legend-item"><span class="k-dot" style="background:#EF8A62"></span><span>&gt;25–50% · Low (<b id="k-legend-count-1">0</b>)</span></div>
+<div class="legend-item"><span class="k-dot" style="background:#FEE08B"></span><span>&gt;50–75% · Moderate (<b id="k-legend-count-2">0</b>)</span></div>
+<div class="legend-item"><span class="k-dot" style="background:#91CF60"></span><span>&gt;75–90% · Good (<b id="k-legend-count-3">0</b>)</span></div>
+<div class="legend-item"><span class="k-dot" style="background:#1A9850"></span><span>&gt;90% · Very good (<b id="k-legend-count-4">0</b>)</span></div>
+
+<div class="legend-item"><span class="k-dot" style="background:#174d80"></span><span>Grouped markers · count</span></div>
+</div></details></div>
+<div class="kcc-analysis">
+<section class="analysis-card"><h2>Bank-wise target performance</h2><p class="note">District-wide bank target percentages for reporting locations in the selected geography. Click a bank to filter.</p><div id="k-bank-chart"></div></section>
+<section class="analysis-card"><h2>Visible reporting records</h2><p class="note" id="k-record-note"></p><div class="kcc-table-wrap"><table><thead><tr><th>Bank / Branch</th><th>Achievement<br>₹ lakh</th><th>Accounts</th></tr></thead><tbody id="k-record-table"></tbody></table></div></section>
+</div></section></main>
+<footer><div class="footer-inner"><div class="footer-top"><div><div class="footer-label">HINGOLI DISTRICT</div><h2>Rural Credit &amp; Financial Infrastructure Dashboard</h2><p>Village-wise Financial Inclusion &amp; Agricultural Credit Mapping</p></div><div class="footer-panel"><strong>GIS-Based Decision Support System</strong><span>701 village polygons · 69 KCC reporting records · 17 banking institutions</span></div></div><div class="footer-bottom"><span>Hingoli District, Maharashtra</span><span>Source: supplied branch-wise KCC workbook; reporting period unspecified. PDCCB district portfolio displayed at Hingoli.</span></div></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="kcc-v14.js"></script></body></html>

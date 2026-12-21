@@ -1,0 +1,2023 @@
+{
+  "source": "Branchwise kcc (4)-Data.xlsx, Sheet1; amount in lakh; reporting period unspecified",
+  "banks": [
+    {
+      "short": "BOB",
+      "name": "Bank of Baroda",
+      "target_lakh": 1174,
+      "achievement_lakh": 1162.35,
+      "accounts": 1175,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "BOI",
+      "name": "Bank of India",
+      "target_lakh": 7073,
+      "achievement_lakh": 3402.92,
+      "accounts": 2630,
+      "accounts_missing": 0,
+      "reporting_records": 4,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "BOM",
+      "name": "Bank of Maharashtra",
+      "target_lakh": 2726,
+      "achievement_lakh": 901,
+      "accounts": 5951,
+      "accounts_missing": 0,
+      "reporting_records": 5,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "CB",
+      "name": "Canara Bank",
+      "target_lakh": 3541,
+      "achievement_lakh": 2538.9,
+      "accounts": 2100,
+      "accounts_missing": 0,
+      "reporting_records": 2,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "CBI",
+      "name": "Central Bank of India",
+      "target_lakh": 894,
+      "achievement_lakh": 609,
+      "accounts": 585,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "IB",
+      "name": "Indian Bank",
+      "target_lakh": 1659,
+      "achievement_lakh": 330.15,
+      "accounts": 324,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "PNB",
+      "name": "Punjab National Bank",
+      "target_lakh": 1175,
+      "achievement_lakh": 656,
+      "accounts": 365,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "SBI",
+      "name": "State Bank of India",
+      "target_lakh": 39026,
+      "achievement_lakh": 18210,
+      "accounts": 14935,
+      "accounts_missing": 0,
+      "reporting_records": 17,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "UCO",
+      "name": "UCO Bank",
+      "target_lakh": 334,
+      "achievement_lakh": 230.6,
+      "accounts": 370,
+      "accounts_missing": 0,
+      "reporting_records": 2,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "UBI",
+      "name": "Union Bank of India",
+      "target_lakh": 1775,
+      "achievement_lakh": 2000,
+      "accounts": 2220,
+      "accounts_missing": 0,
+      "reporting_records": 2,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "AXIS",
+      "name": "Axis Bank",
+      "target_lakh": 588,
+      "achievement_lakh": 12.22,
+      "accounts": 44,
+      "accounts_missing": 0,
+      "reporting_records": 2,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "HDFC",
+      "name": "HDFC Bank",
+      "target_lakh": 4468,
+      "achievement_lakh": 2060.12,
+      "accounts": 981,
+      "accounts_missing": 0,
+      "reporting_records": 3,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "ICICI",
+      "name": "ICICI Bank",
+      "target_lakh": 3955,
+      "achievement_lakh": 42,
+      "accounts": 20,
+      "accounts_missing": 0,
+      "reporting_records": 3,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "IDBI",
+      "name": "IDBI Bank",
+      "target_lakh": 681,
+      "achievement_lakh": 189.13,
+      "accounts": 165,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "target_lakh": 42402,
+      "achievement_lakh": 16351,
+      "accounts": 16182,
+      "accounts_missing": 0,
+      "reporting_records": 22,
+      "scope": "Consolidated bank target"
+    },
+    {
+      "short": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "target_lakh": 30482,
+      "achievement_lakh": 13998.09,
+      "accounts": 30936,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "District-wide portfolio managed at Hingoli branch"
+    },
+    {
+      "short": "DCB",
+      "name": "DCB Bank",
+      "target_lakh": 548,
+      "achievement_lakh": 12.5,
+      "accounts": 10,
+      "accounts_missing": 0,
+      "reporting_records": 1,
+      "scope": "Consolidated bank target"
+    }
+  ],
+  "branches": [
+    {
+      "id": 1,
+      "bank": "BOB",
+      "name": "Bank of Baroda",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "BARB0HINGOL",
+      "kcc": {
+        "source_row": 6,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 1162.35,
+        "accounts": 1175,
+        "scope": "branch",
+        "match_method": "Exact normalized branch",
+        "accounts_source": "User-confirmed total, 21 December 2026"
+      }
+    },
+    {
+      "id": 2,
+      "bank": "BOI",
+      "name": "Bank of India",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "BKID0000754",
+      "kcc": {
+        "source_row": 10,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 805.15,
+        "accounts": 690,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 3,
+      "bank": "BOI",
+      "name": "Bank of India",
+      "branch": "Ganganagar Karwadi",
+      "village": "Karwadi",
+      "taluka": "Hingoli",
+      "lat": 19.721416205047795,
+      "lon": 77.17351491683688,
+      "ifsc": "BKID0000771",
+      "kcc": {
+        "source_row": 9,
+        "source_branch": "Ganganagar",
+        "achievement_lakh": 965.3,
+        "accounts": 770,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 4,
+      "bank": "BOI",
+      "name": "Bank of India",
+      "branch": "Sengaon",
+      "village": "Sengaon",
+      "taluka": "Sengaon",
+      "lat": 19.794090697811786,
+      "lon": 76.8929458303249,
+      "ifsc": "BKID0000774",
+      "kcc": {
+        "source_row": 11,
+        "source_branch": "Sengaon",
+        "achievement_lakh": 546.52,
+        "accounts": 360,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 5,
+      "bank": "BOI",
+      "name": "Bank of India",
+      "branch": "Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "BKID0000772",
+      "kcc": {
+        "source_row": 12,
+        "source_branch": "Wasmat",
+        "achievement_lakh": 1085.95,
+        "accounts": 810,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 6,
+      "bank": "BOM",
+      "name": "Bank of Maharashtra",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "MAHB0000036",
+      "kcc": {
+        "source_row": 15,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 298,
+        "accounts": 1778,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 7,
+      "bank": "BOM",
+      "name": "Bank of Maharashtra",
+      "branch": "Aundha Nagnath",
+      "village": "Aundha Nagnath",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.539015458583187,
+      "lon": 77.0397611828736,
+      "ifsc": "MAHB0000249",
+      "kcc": {
+        "source_row": 16,
+        "source_branch": "Aundha",
+        "achievement_lakh": 264,
+        "accounts": 1875,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 8,
+      "bank": "BOM",
+      "name": "Bank of Maharashtra",
+      "branch": "Kalamnuri",
+      "village": "Kalamnuri",
+      "taluka": "Kalamnuri",
+      "lat": 19.673741191954985,
+      "lon": 77.31221410879893,
+      "ifsc": "MAHB0001752",
+      "kcc": {
+        "source_row": 17,
+        "source_branch": "Kalamnuri",
+        "achievement_lakh": 227,
+        "accounts": 1463,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 9,
+      "bank": "BOM",
+      "name": "Bank of Maharashtra",
+      "branch": "Akhada Balapur",
+      "village": "Akhada Balapur",
+      "taluka": "Kalamnuri",
+      "lat": 19.531784657595264,
+      "lon": 77.41143388516218,
+      "ifsc": "MAHB0000250",
+      "kcc": {
+        "source_row": 18,
+        "source_branch": "Ak Balapur",
+        "achievement_lakh": 112,
+        "accounts": 835,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 10,
+      "bank": "BOM",
+      "name": "Bank of Maharashtra",
+      "branch": "Basmath",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "MAHB0002483",
+      "kcc": {
+        "source_row": 19,
+        "source_branch": "Basmath",
+        "achievement_lakh": 0,
+        "accounts": 0,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 11,
+      "bank": "CB",
+      "name": "Canara Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "CNRB0015198",
+      "kcc": {
+        "source_row": 22,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 2068.9,
+        "accounts": 1720,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 12,
+      "bank": "CB",
+      "name": "Canara Bank",
+      "branch": "Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "CNRB0006675",
+      "kcc": {
+        "source_row": 23,
+        "source_branch": "Basmath",
+        "achievement_lakh": 470,
+        "accounts": 380,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 13,
+      "bank": "CBI",
+      "name": "Central Bank of India",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "CBIN0283675",
+      "kcc": {
+        "source_row": 26,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 609,
+        "accounts": 585,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 14,
+      "bank": "IB",
+      "name": "Indian Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "IDIB000H576",
+      "kcc": {
+        "source_row": 29,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 330.15,
+        "accounts": 324,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 15,
+      "bank": "PNB",
+      "name": "Punjab National Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "PUNB0790400",
+      "kcc": {
+        "source_row": 32,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 656,
+        "accounts": 365,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 16,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Hingoli Main",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "SBIN0020018",
+      "kcc": null
+    },
+    {
+      "id": 17,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "ADB Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "SBIN0006966",
+      "kcc": {
+        "source_row": 35,
+        "source_branch": "ADB Hingoli",
+        "achievement_lakh": 1807,
+        "accounts": 1633,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 18,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Basamba",
+      "village": "Basamba",
+      "taluka": "Hingoli",
+      "lat": 19.761630620986185,
+      "lon": 77.18263804731583,
+      "ifsc": "SBIN0020652",
+      "kcc": {
+        "source_row": 36,
+        "source_branch": "Basamba",
+        "achievement_lakh": 894,
+        "accounts": 762,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 19,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Nanded Road Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "SBIN0018279",
+      "kcc": null
+    },
+    {
+      "id": 20,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Aundha Nagnath",
+      "village": "Aundha Nagnath",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.539015458583187,
+      "lon": 77.0397611828736,
+      "ifsc": "SBIN0021125",
+      "kcc": {
+        "source_row": 37,
+        "source_branch": "Aundha",
+        "achievement_lakh": 938,
+        "accounts": 797,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 21,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Asola Tarf Aundha",
+      "village": "Asola Traf Aundha",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.479284230979694,
+      "lon": 77.00328511391807,
+      "ifsc": "SBIN0018967",
+      "kcc": {
+        "source_row": 38,
+        "source_branch": "Asola Tarf Aundha",
+        "achievement_lakh": 255,
+        "accounts": 194,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 22,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Jawala Bazar",
+      "village": "Jawala bajar",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.459918691808475,
+      "lon": 76.98164215802197,
+      "ifsc": "SBIN0005429",
+      "kcc": {
+        "source_row": 39,
+        "source_branch": "Jawala Bazar",
+        "achievement_lakh": 2240,
+        "accounts": 1694,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 23,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Tehsil Area Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "SBIN0020017",
+      "kcc": {
+        "source_row": 40,
+        "source_branch": "Tehsil Area Vasmat",
+        "achievement_lakh": 1379,
+        "accounts": 1080,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 24,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Vasmatnagar",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "SBIN0003802",
+      "kcc": {
+        "source_row": 41,
+        "source_branch": "Vasmatnagar",
+        "achievement_lakh": 1106,
+        "accounts": 885,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 25,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Kinhola",
+      "village": "Kinhola",
+      "taluka": "Basmath",
+      "lat": 19.366221974976487,
+      "lon": 77.22828169493563,
+      "ifsc": "SBIN0018280",
+      "kcc": {
+        "source_row": 42,
+        "source_branch": "Kinhola",
+        "achievement_lakh": 295,
+        "accounts": 234,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 26,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Kurunda",
+      "village": "Kurunda",
+      "taluka": "Basmath",
+      "lat": 19.412764672203895,
+      "lon": 77.23069015583712,
+      "ifsc": "SBIN0021723",
+      "kcc": {
+        "source_row": 43,
+        "source_branch": "Kurunda",
+        "achievement_lakh": 278,
+        "accounts": 233,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 27,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Khandegaon",
+      "village": "Khandegaon",
+      "taluka": "Basmath",
+      "lat": 19.342212592439417,
+      "lon": 77.09269173919976,
+      "ifsc": "SBIN0017519",
+      "kcc": {
+        "source_row": 44,
+        "source_branch": "Khandegaon",
+        "achievement_lakh": 1090,
+        "accounts": 936,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 28,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Kalamnuri",
+      "village": "Kalamnuri",
+      "taluka": "Kalamnuri",
+      "lat": 19.673741191954985,
+      "lon": 77.31221410879893,
+      "ifsc": "SBIN0020024",
+      "kcc": {
+        "source_row": 45,
+        "source_branch": "Kalamnuri",
+        "achievement_lakh": 1247,
+        "accounts": 1147,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 29,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Akhada Balapur",
+      "village": "Akhada Balapur",
+      "taluka": "Kalamnuri",
+      "lat": 19.531784657595264,
+      "lon": 77.41143388516218,
+      "ifsc": "SBIN0017055",
+      "kcc": {
+        "source_row": 46,
+        "source_branch": "Akhada Balapur",
+        "achievement_lakh": 824,
+        "accounts": 725,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 30,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Dongarkada",
+      "village": "Dongarkada",
+      "taluka": "Kalamnuri",
+      "lat": 19.377351503138083,
+      "lon": 77.36916815184807,
+      "ifsc": "SBIN0005928",
+      "kcc": {
+        "source_row": 47,
+        "source_branch": "Dongarkada",
+        "achievement_lakh": 1464,
+        "accounts": 1051,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 31,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Jawala Panchal",
+      "village": "Jawala panchal",
+      "taluka": "Kalamnuri",
+      "lat": 19.387639283426576,
+      "lon": 77.33161306578126,
+      "ifsc": "SBIN0016164",
+      "kcc": {
+        "source_row": 48,
+        "source_branch": "Jawala Panchal",
+        "achievement_lakh": 238,
+        "accounts": 183,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 32,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Khandala",
+      "village": "Khandala",
+      "taluka": "Hingoli",
+      "lat": 19.843135304080253,
+      "lon": 77.15188281359896,
+      "ifsc": "SBIN0015560",
+      "kcc": {
+        "source_row": 49,
+        "source_branch": "Khandala",
+        "achievement_lakh": 1433,
+        "accounts": 1162,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 33,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Goregaon",
+      "village": "Goregaon",
+      "taluka": "Sengaon",
+      "lat": 19.920442713156316,
+      "lon": 77.03007839099438,
+      "ifsc": "SBIN0020423",
+      "kcc": {
+        "source_row": 50,
+        "source_branch": "Goregaon",
+        "achievement_lakh": 1738,
+        "accounts": 1368,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 34,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "Sengaon",
+      "village": "Sengaon",
+      "taluka": "Sengaon",
+      "lat": 19.794090697811786,
+      "lon": 76.8929458303249,
+      "ifsc": "SBIN0020691",
+      "kcc": {
+        "source_row": 51,
+        "source_branch": "Sengaon",
+        "achievement_lakh": 984,
+        "accounts": 851,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 35,
+      "bank": "SBI",
+      "name": "State Bank of India",
+      "branch": "RACC Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "SBIN0062902",
+      "kcc": null
+    },
+    {
+      "id": 36,
+      "bank": "UCO",
+      "name": "UCO Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "UCBA0003092",
+      "kcc": {
+        "source_row": 54,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 218,
+        "accounts": 364,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 37,
+      "bank": "UCO",
+      "name": "UCO Bank",
+      "branch": "Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "UCBA0003473",
+      "kcc": {
+        "source_row": 55,
+        "source_branch": "Vasmat",
+        "achievement_lakh": 12.6,
+        "accounts": 6,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 38,
+      "bank": "UBI",
+      "name": "Union Bank of India",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "UBIN0554413",
+      "kcc": {
+        "source_row": 58,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 1050,
+        "accounts": 1270,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 39,
+      "bank": "UBI",
+      "name": "Union Bank of India",
+      "branch": "Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "UBIN0568091",
+      "kcc": {
+        "source_row": 59,
+        "source_branch": "Vasmat",
+        "achievement_lakh": 950,
+        "accounts": 950,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 40,
+      "bank": "AXIS",
+      "name": "Axis Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "UTIB0001608",
+      "kcc": {
+        "source_row": 62,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 2.1,
+        "accounts": 12,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 41,
+      "bank": "AXIS",
+      "name": "Axis Bank",
+      "branch": "Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "UTIB0002631",
+      "kcc": {
+        "source_row": 63,
+        "source_branch": "Vasmat",
+        "achievement_lakh": 10.12,
+        "accounts": 32,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 42,
+      "bank": "HDFC",
+      "name": "HDFC Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "HDFC0001991",
+      "kcc": {
+        "source_row": 66,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 1300,
+        "accounts": 616,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 43,
+      "bank": "HDFC",
+      "name": "HDFC Bank",
+      "branch": "Vasmat",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "HDFC0009573",
+      "kcc": {
+        "source_row": 67,
+        "source_branch": "Vasmat",
+        "achievement_lakh": 450.12,
+        "accounts": 210,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 44,
+      "bank": "HDFC",
+      "name": "HDFC Bank",
+      "branch": "Kalamnuri",
+      "village": "Kalamnuri",
+      "taluka": "Kalamnuri",
+      "lat": 19.673741191954985,
+      "lon": 77.31221410879893,
+      "ifsc": "HDFC0006799",
+      "kcc": {
+        "source_row": 68,
+        "source_branch": "Kalamnuri",
+        "achievement_lakh": 310,
+        "accounts": 155,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 45,
+      "bank": "ICICI",
+      "name": "ICICI Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "ICIC0000952",
+      "kcc": {
+        "source_row": 71,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 28,
+        "accounts": 12,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 46,
+      "bank": "ICICI",
+      "name": "ICICI Bank",
+      "branch": "Wagarwadi",
+      "village": "Wangarwadi",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.515456796012266,
+      "lon": 77.02263723301785,
+      "ifsc": "ICIC0004170",
+      "kcc": {
+        "source_row": 72,
+        "source_branch": "Wagarwadi",
+        "achievement_lakh": 6,
+        "accounts": 4,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 47,
+      "bank": "ICICI",
+      "name": "ICICI Bank",
+      "branch": "Wai",
+      "village": "Wai",
+      "taluka": "Kalamnuri",
+      "lat": 19.69374175627581,
+      "lon": 77.3648223357033,
+      "ifsc": "ICIC0004169",
+      "kcc": {
+        "source_row": 73,
+        "source_branch": "Wai",
+        "achievement_lakh": 8,
+        "accounts": 4,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 48,
+      "bank": "IDBI",
+      "name": "IDBI Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "IBKL0000504",
+      "kcc": {
+        "source_row": 76,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 189.13,
+        "accounts": 165,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 49,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "AJEGAON",
+      "village": "Ajegaon",
+      "taluka": "Sengaon",
+      "lat": 19.880786491094323,
+      "lon": 76.92543092545225,
+      "ifsc": "MAHG0004201",
+      "kcc": {
+        "source_row": 79,
+        "source_branch": "AJEGAON",
+        "achievement_lakh": 1313,
+        "accounts": 1269,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 50,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "AMBACHONDI",
+      "village": "Amba",
+      "taluka": "Basmath",
+      "lat": 19.426570661280827,
+      "lon": 77.1629682463553,
+      "ifsc": "MAHG0004202",
+      "kcc": {
+        "source_row": 81,
+        "source_branch": "AMBACHONDI",
+        "achievement_lakh": 505,
+        "accounts": 556,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 51,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "DIGRAS (KARHALE)",
+      "village": "Digras K.",
+      "taluka": "Hingoli",
+      "lat": 19.660218352116516,
+      "lon": 77.06739271025445,
+      "ifsc": "MAHG0004210",
+      "kcc": {
+        "source_row": 84,
+        "source_branch": "DIGRAS (K)",
+        "achievement_lakh": 424,
+        "accounts": 490,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 52,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "GIRGAON (BASMAT)",
+      "village": "Girgaon",
+      "taluka": "Basmath",
+      "lat": 19.34397497089455,
+      "lon": 77.27872115054238,
+      "ifsc": "MAHG0004214",
+      "kcc": {
+        "source_row": 86,
+        "source_branch": "GIRGAON (B)",
+        "achievement_lakh": 1089,
+        "accounts": 900,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 53,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "HATTA",
+      "village": "Hatta",
+      "taluka": "Basmath",
+      "lat": 19.340918896096344,
+      "lon": 76.93829228352843,
+      "ifsc": "MAHG0004215",
+      "kcc": {
+        "source_row": 87,
+        "source_branch": "HATTA",
+        "achievement_lakh": 528,
+        "accounts": 481,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 54,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "VASMAT",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "MAHG0004217",
+      "kcc": {
+        "source_row": 83,
+        "source_branch": "BASMAT",
+        "achievement_lakh": 954,
+        "accounts": 920,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 55,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "KANERGAON",
+      "village": "Kanhergaon",
+      "taluka": "Basmath",
+      "lat": 19.330239339434737,
+      "lon": 77.19123336916239,
+      "ifsc": "MAHG0004220",
+      "kcc": {
+        "source_row": 91,
+        "source_branch": "KANERGAON",
+        "achievement_lakh": 486,
+        "accounts": 524,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 56,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "KURUNDA",
+      "village": "Kurunda",
+      "taluka": "Basmath",
+      "lat": 19.412764672203895,
+      "lon": 77.23069015583712,
+      "ifsc": "MAHG0004222",
+      "kcc": {
+        "source_row": 92,
+        "source_branch": "KURUNDA",
+        "achievement_lakh": 624,
+        "accounts": 575,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 57,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "JAWALA BAZAR",
+      "village": "Jawala bajar",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.459918691808475,
+      "lon": 76.98164215802197,
+      "ifsc": "MAHG0004225",
+      "kcc": {
+        "source_row": 89,
+        "source_branch": "JAWALA BAZAR",
+        "achievement_lakh": 285,
+        "accounts": 290,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 58,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "HINGOLI MAIN",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "MAHG0004226",
+      "kcc": {
+        "source_row": 88,
+        "source_branch": "HINGOLI MAIN",
+        "achievement_lakh": 743,
+        "accounts": 699,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 59,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "KALAMNURI",
+      "village": "Kalamnuri",
+      "taluka": "Kalamnuri",
+      "lat": 19.673741191954985,
+      "lon": 77.31221410879893,
+      "ifsc": "MAHG0004227",
+      "kcc": {
+        "source_row": 90,
+        "source_branch": "KALAMNURI",
+        "achievement_lakh": 1169,
+        "accounts": 1164,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 60,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "NARSI (NAMDEV)",
+      "village": "Narsi",
+      "taluka": "Hingoli",
+      "lat": 19.748801020782217,
+      "lon": 77.01612575021643,
+      "ifsc": "MAHG0004228",
+      "kcc": {
+        "source_row": 93,
+        "source_branch": "NARSI (NAMDEV)",
+        "achievement_lakh": 537,
+        "accounts": 562,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 61,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "AKHADA BALAPUR",
+      "village": "Akhada Balapur",
+      "taluka": "Kalamnuri",
+      "lat": 19.531784657595264,
+      "lon": 77.41143388516218,
+      "ifsc": "MAHG0004231",
+      "kcc": {
+        "source_row": 80,
+        "source_branch": "AKHADA BALAPUR",
+        "achievement_lakh": 940,
+        "accounts": 990,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 62,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "PUSEGAON",
+      "village": "Pusegaon",
+      "taluka": "Sengaon",
+      "lat": 19.746808876898864,
+      "lon": 76.95379311298512,
+      "ifsc": "MAHG0004232",
+      "kcc": {
+        "source_row": 95,
+        "source_branch": "PUSEGAON",
+        "achievement_lakh": 536,
+        "accounts": 515,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 63,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "SHIRAD SHAHAPUR",
+      "village": "Shirad shahapur",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.46966604098437,
+      "lon": 77.0932411673598,
+      "ifsc": "MAHG0004241",
+      "kcc": {
+        "source_row": 97,
+        "source_branch": "SHIRAD SHAHAPUR",
+        "achievement_lakh": 941,
+        "accounts": 936,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 64,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "SENGAON",
+      "village": "Sengaon",
+      "taluka": "Sengaon",
+      "lat": 19.794090697811786,
+      "lon": 76.8929458303249,
+      "ifsc": "MAHG0004242",
+      "kcc": {
+        "source_row": 96,
+        "source_branch": "SENGAON",
+        "achievement_lakh": 1123,
+        "accounts": 1119,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 65,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "SIRSAM",
+      "village": "Sirsam Bk.",
+      "taluka": "Hingoli",
+      "lat": 19.841652276251143,
+      "lon": 77.23910915101534,
+      "ifsc": "MAHG0004244",
+      "kcc": {
+        "source_row": 98,
+        "source_branch": "SIRSAM",
+        "achievement_lakh": 722,
+        "accounts": 755,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 66,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "WARANGA",
+      "village": "Waranga phata",
+      "taluka": "Kalamnuri",
+      "lat": 19.43121847183931,
+      "lon": 77.41899777047954,
+      "ifsc": "MAHG0004248",
+      "kcc": {
+        "source_row": 99,
+        "source_branch": "WARANGA",
+        "achievement_lakh": 769,
+        "accounts": 734,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 67,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "AUNDHA-NAGNATH",
+      "village": "Aundha Nagnath",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.539015458583187,
+      "lon": 77.0397611828736,
+      "ifsc": "MAHG0004249",
+      "kcc": {
+        "source_row": 82,
+        "source_branch": "AUNDHA-NAGNATH",
+        "achievement_lakh": 645,
+        "accounts": 693,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 68,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "YEHLEGAON (TUKARAM)",
+      "village": "Yehelegaon Tukaram",
+      "taluka": "Kalamnuri",
+      "lat": 19.593250692852976,
+      "lon": 77.45298330064448,
+      "ifsc": "MAHG0004255",
+      "kcc": {
+        "source_row": 100,
+        "source_branch": "YEHLEGAON (T)",
+        "achievement_lakh": 639,
+        "accounts": 746,
+        "scope": "branch",
+        "match_method": "Verified alias"
+      }
+    },
+    {
+      "id": 69,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "HINGOLI AKOLA ROAD",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "MAHG0004262",
+      "kcc": null
+    },
+    {
+      "id": 70,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "PANKANHERGAON",
+      "village": "Pankanhergaon",
+      "taluka": "Sengaon",
+      "lat": 19.900805217795757,
+      "lon": 76.83180435660773,
+      "ifsc": "MAHG0004264",
+      "kcc": {
+        "source_row": 94,
+        "source_branch": "PANKANHERGAON",
+        "achievement_lakh": 1212,
+        "accounts": 1081,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 71,
+      "bank": "MGB",
+      "name": "Maharashtra Gramin Bank",
+      "branch": "DONGARKADA",
+      "village": "Dongarkada",
+      "taluka": "Kalamnuri",
+      "lat": 19.377351503138083,
+      "lon": 77.36916815184807,
+      "ifsc": "MAHG0004265",
+      "kcc": {
+        "source_row": 85,
+        "source_branch": "DONGARKADA",
+        "achievement_lakh": 167,
+        "accounts": 183,
+        "scope": "branch",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 72,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "HINGOLI",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": {
+        "source_row": 102,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 13998.09,
+        "accounts": 30936,
+        "scope": "district_portfolio",
+        "match_method": "Exact normalized branch"
+      }
+    },
+    {
+      "id": 73,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "BASMAT",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 74,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KALAMNURI",
+      "village": "Kalamnuri",
+      "taluka": "Kalamnuri",
+      "lat": 19.673741191954985,
+      "lon": 77.31221410879893,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 75,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "A BALAPUR",
+      "village": "Akhada Balapur",
+      "taluka": "Kalamnuri",
+      "lat": 19.531784657595264,
+      "lon": 77.41143388516218,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 76,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "AUNDHA N",
+      "village": "Aundha Nagnath",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.539015458583187,
+      "lon": 77.0397611828736,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 77,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KURUNDA",
+      "village": "Kurunda",
+      "taluka": "Basmath",
+      "lat": 19.412764672203895,
+      "lon": 77.23069015583712,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 78,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "HATTA",
+      "village": "Hatta",
+      "taluka": "Sengaon",
+      "lat": 19.764569836556312,
+      "lon": 76.79984217210702,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 79,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "NANDAPUR",
+      "village": "Nandapur",
+      "taluka": "Kalamnuri",
+      "lat": 19.586745015504714,
+      "lon": 77.24222413727612,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 80,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "GOREGAON",
+      "village": "Goregaon",
+      "taluka": "Sengaon",
+      "lat": 19.920442713156316,
+      "lon": 77.03007839099438,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 81,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "DONGARKADA",
+      "village": "Dongarkada",
+      "taluka": "Kalamnuri",
+      "lat": 19.377351503138083,
+      "lon": 77.36916815184807,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 82,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "SHIRAD S",
+      "village": "Shirad shahapur",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.46966604098437,
+      "lon": 77.0932411673598,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 83,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "SENGAON",
+      "village": "Sengaon",
+      "taluka": "Sengaon",
+      "lat": 19.794090697811786,
+      "lon": 76.8929458303249,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 84,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "JAWALA B",
+      "village": "Jawala bajar",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.459918691808475,
+      "lon": 76.98164215802197,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 85,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "SIRSAM BK",
+      "village": "Sirsam Bk.",
+      "taluka": "Hingoli",
+      "lat": 19.841652276251143,
+      "lon": 77.23910915101534,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 86,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "YEHLEGAON S",
+      "village": "Yehalegaon (Solanke)",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.60253451189621,
+      "lon": 77.07484983410555,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 87,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "PANKANHERGAON",
+      "village": "Pankanhergaon",
+      "taluka": "Sengaon",
+      "lat": 19.900805217795757,
+      "lon": 76.83180435660773,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 88,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "NARSHI N",
+      "village": "Narsi",
+      "taluka": "Hingoli",
+      "lat": 19.748801020782217,
+      "lon": 77.01612575021643,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 89,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "PALSHI",
+      "village": "Palshi",
+      "taluka": "Sengaon",
+      "lat": 19.864675665476998,
+      "lon": 76.97299280019148,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 90,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "POTRA",
+      "village": "Potra",
+      "taluka": "Kalamnuri",
+      "lat": 19.52831696623885,
+      "lon": 77.29712679892813,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 91,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "GIRGAON",
+      "village": "Girgaon",
+      "taluka": "Basmath",
+      "lat": 19.34397497089455,
+      "lon": 77.27872115054238,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 92,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "VARUD CH",
+      "village": "Warud chakrapan",
+      "taluka": "Sengaon",
+      "lat": 19.806702007332515,
+      "lon": 76.84432041850116,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 93,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "PHALEGAON",
+      "village": "Phalegaon",
+      "taluka": "Hingoli",
+      "lat": 19.922718721928405,
+      "lon": 77.16988647131161,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 94,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "SAKHARA",
+      "village": "Sakhara",
+      "taluka": "Sengaon",
+      "lat": 19.831479650890174,
+      "lon": 76.75850996460348,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 95,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "WARANGA FATA",
+      "village": "Waranga phata",
+      "taluka": "Kalamnuri",
+      "lat": 19.43121847183931,
+      "lon": 77.41899777047954,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 96,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KENDRA BK",
+      "village": "Kendra Bk",
+      "taluka": "Sengaon",
+      "lat": 19.943523409849607,
+      "lon": 76.97443496468146,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 97,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KHANAPUR CH",
+      "village": "Khanapur Chi.",
+      "taluka": "Hingoli",
+      "lat": 19.700290292839682,
+      "lon": 77.21887937661604,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 98,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "PANGRA S",
+      "village": "Pangra shinde",
+      "taluka": "Basmath",
+      "lat": 19.53906338555212,
+      "lon": 77.2269884260302,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 99,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KARANJALA",
+      "village": "Karanjala",
+      "taluka": "Basmath",
+      "lat": 19.423100711002544,
+      "lon": 76.96126389920856,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 100,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "PUSEGAON",
+      "village": "Pusegaon",
+      "taluka": "Sengaon",
+      "lat": 19.746808876898864,
+      "lon": 76.95379311298512,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 101,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "CHONDHI FATA",
+      "village": "Amba",
+      "taluka": "Basmath",
+      "lat": 19.426570661280827,
+      "lon": 77.1629682463553,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 102,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "PURNA SSK",
+      "village": "Uti Purna",
+      "taluka": "Sengaon",
+      "lat": 19.785714155991013,
+      "lon": 76.61165265531405,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 103,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "CITY AUNDHA",
+      "village": "Aundha Nagnath",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.539015458583187,
+      "lon": 77.0397611828736,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 104,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "ARAL",
+      "village": "Aral",
+      "taluka": "Basmath",
+      "lat": 19.33916940512321,
+      "lon": 76.9972889223931,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 105,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KONDHUR",
+      "village": "Kondhur",
+      "taluka": "Kalamnuri",
+      "lat": 19.5763674470129,
+      "lon": 77.32916607095336,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 106,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "KAPADSHINGI",
+      "village": "Kapadsingi",
+      "taluka": "Sengaon",
+      "lat": 19.841025975592448,
+      "lon": 76.6491699198707,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 107,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "GOUL BAZAR",
+      "village": "Gaul Ba.",
+      "taluka": "Kalamnuri",
+      "lat": 19.66211563196373,
+      "lon": 77.45485754124033,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 108,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "LAKH",
+      "village": "Lakh",
+      "taluka": "Aundha (Nagnath)",
+      "lat": 19.641146953094633,
+      "lon": 77.13896825927526,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 109,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "AAJEGAON",
+      "village": "Ajegaon",
+      "taluka": "Sengaon",
+      "lat": 19.880786491094323,
+      "lon": 76.92543092545225,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 110,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "CITY BASMAT",
+      "village": "Basmat",
+      "taluka": "Basmath",
+      "lat": 19.332640199961876,
+      "lon": 77.15839046835275,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 111,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "Z P HINGOLI",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 112,
+      "bank": "PDCCB",
+      "name": "Parbhani District Central Cooperative Bank Ltd",
+      "branch": "CITY KALAMNURI",
+      "village": "Kalamnuri",
+      "taluka": "Kalamnuri",
+      "lat": 19.673741191954985,
+      "lon": 77.31221410879893,
+      "ifsc": "YESB0PDBHO1",
+      "kcc": null
+    },
+    {
+      "id": 113,
+      "bank": "DCB",
+      "name": "DCB Bank",
+      "branch": "Hingoli",
+      "village": "Hingoli",
+      "taluka": "Hingoli",
+      "lat": 19.70920352267564,
+      "lon": 77.14468172744917,
+      "ifsc": null,
+      "kcc": {
+        "source_row": 104,
+        "source_branch": "Hingoli",
+        "achievement_lakh": 12.5,
+        "accounts": 10,
+        "scope": "branch",
+        "match_method": "User-confirmed addition"
+      }
+    }
+  ],
+  "notes": [
+    "Bank targets are consolidated; no branch-specific targets supplied.",
+    "PDCCB: district-wide portfolio managed at Hingoli branch, not local branch-only disbursement.",
+    "SBI and UCO account totals recalculated from branch rows as confirmed.",
+    "BOB accounts = 1175, user-confirmed 21 December 2026. DCB bank location confirmed by user; IFSC not supplied."
+  ]
+}
